@@ -19,6 +19,8 @@ const websiteSettingSchema = new mongoose.Schema(
     city: { type: String, default: '' },
     googleMapsEmbedUrl: { type: String, default: '' },
     googleMapsLink: { type: String, default: '' },
+    // Show vehicle prices on the website. Off: prices stay in Admin only (client decision, Dec 2026).
+    showPrices: { type: Boolean, default: false },
     workingHours: { type: String, default: 'Mon – Sat: 9:30 AM – 7:30 PM | Sun: 10:00 AM – 4:00 PM' },
     social: {
       instagram: { type: String, default: '' },

@@ -20,7 +20,7 @@ const {
   HomepageSection, NavigationMenu, WebsiteSetting, FAQ
 } = require('../models');
 const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM } = require('./data/tunwal-catalogue');
-const { pricesShown } = require('../middleware/hidePrices');
+const { pricesShown, loadPricesShown } = require('../middleware/hidePrices');
 
 const ONLY = ((process.argv.find((a) => a.startsWith('--only=')) || '').slice(7)).split(',').filter(Boolean);
 const want = (part) => !ONLY.length || ONLY.includes(part);
@@ -82,6 +82,7 @@ function buildFaqs(m, cfg = soldBuilds(m)) {
 
 async function run() {
   await mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI);
+  await loadPricesShown(); // FAQ and SEO text follow the Admin "Prices on website" switch
   const verifiedOn = new Date(VERIFIED_ON);
 
   const bySlug = {};
