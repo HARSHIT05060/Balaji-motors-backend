@@ -1,7 +1,7 @@
 const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
 const { Media, Product, Banner, Category, WebsitePage } = require('../models');
-const { uploadFile, deleteFile } = require('../config/cloudinary');
+const { uploadFile, deleteFile } = require('../config/storage');
 const { parsePagination, buildPaginationMeta, escapeRegex } = require('../utils/queryBuilder');
 const { logActivity } = require('../utils/activityLogger');
 
@@ -33,7 +33,7 @@ const uploadMedia = asyncHandler(async (req, res) => {
   const created = [];
 
   for (const file of files) {
-    const result = await uploadFile(file, folder);
+    const result = await uploadFile(file);
     const mediaType = file.mimetype === 'application/pdf'
       ? 'pdf'
       : file.mimetype.startsWith('video/')
@@ -43,7 +43,7 @@ const uploadMedia = asyncHandler(async (req, res) => {
           : 'other';
 
     const doc = await Media.create({
-      filename: file.filename,
+      filename: result.publicId.slice('local:'.length),
       originalName: file.originalname,
       url: result.url,
       publicId: result.publicId,
@@ -102,8 +102,7 @@ const deleteMedia = asyncHandler(async (req, res) => {
     }
   }
 
-  const resourceType = item.mediaType === 'video' ? 'video' : item.mediaType === 'pdf' ? 'raw' : 'image';
-  await deleteFile(item.publicId, resourceType);
+  await deleteFile(item.publicId);
   await item.deleteOne();
 
   await logActivity({

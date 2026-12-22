@@ -2,15 +2,13 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { AppError } = require('../utils/apiResponse');
+const { uploadsDir, datedFolder } = require('../config/storage');
 
-const uploadsDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
-
+// Saved straight to the server disk: UPLOAD_DIR/<year>/<month>/<time>-<random>-<name>.<ext>
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, uploadsDir);
+    const dir = path.join(uploadsDir, datedFolder());
+    fs.mkdir(dir, { recursive: true }, (err) => cb(err, dir));
   },
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase().replace(/[^a-z0-9.]/g, '');
