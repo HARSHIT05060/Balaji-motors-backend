@@ -1,5 +1,5 @@
 /**
- * Tunwal E-Motors catalogue as sold by Balaji EV Motors (authorised dealer).
+ * Tunwal E-Motors catalogue as sold by Balaji EV Motors (authorised distributor of Tunwal E-Motors Limited).
  *
  * SINGLE SOURCE for the vehicle range. Every figure below was read from the
  * manufacturer's own product pages on the date in VERIFIED_ON; nothing is
@@ -120,7 +120,7 @@ const MODELS = [
     sortOrder: 1,
     tagline: 'Lightweight, efficient, city-ready.',
     description:
-      'A minimalist 12-inch city scooter. Choose the lead-acid build, or the 30 Ah lithium-ion build for up to 100 km of claimed range and 4–5 hour charging.',
+      'A minimalist 12-inch city scooter with a 43 Ah lead-acid battery that charges from a household socket.',
     segment: 'Non-RTO low-speed electric scooter',
     operatingVoltage: '60V',
     batteryOptions: 'Lead-acid or lithium-ion',
@@ -263,7 +263,7 @@ const MODELS = [
     sortOrder: 9,
     tagline: 'Innovative, practical, sustainable.',
     description:
-      'A utility scooter built to carry: a higher 150–200 kg load rating, carrier racks and double-axle stability on a 72V system, with lead-acid or lithium-ion batteries.',
+      'A utility scooter built to carry: a higher 150–200 kg load rating, carrier racks and double-axle stability on a 72V system with a lead-acid battery.',
     segment: 'Non-RTO low-speed electric two-wheeler (utility)',
     operatingVoltage: '72V',
     batteryOptions: 'Lead-acid or lithium-ion',
@@ -310,4 +310,17 @@ const CATEGORIES = [
   }
 ];
 
-module.exports = { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES };
+// Battery chemistries Balaji EV Motors sells. Tunwal also lists lithium-ion builds for some
+// models; the showroom sells lead-acid only (client, 22 Dec 2026), so only these builds are
+// published. Add 'Lithium-ion' here and re-run the seed to publish them again.
+const SOLD_BATTERY_TYPES = ['Lead-acid'];
+
+// Showroom (from the business's Justdial listing; PIN code checked for Bhagirath Residency).
+// Phone, WhatsApp, email and opening hours still need confirming by the business.
+const SHOWROOM = {
+  address: 'Opposite Bhagirath Residency, Pandesara, Surat, Gujarat 394221',
+  city: 'Surat',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Balaji%20EV%20Motors%2C%20Opposite%20Bhagirath%20Residency%2C%20Pandesara%2C%20Surat'
+};
+
+module.exports = { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM };

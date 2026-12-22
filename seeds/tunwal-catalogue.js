@@ -1,13 +1,17 @@
 /**
  * Replaces the demo catalogue with the Tunwal E-Motors range sold by
- * Balaji EV Motors (authorised dealer). Safe to re-run: upserts by slug/SKU.
+ * Balaji EV Motors (authorised distributor of Tunwal E-Motors Limited). Safe to re-run:
+ * upserts by slug/SKU.
+ *
+ * Run part of it with --only=products,features,faqs,settings,home (home = homepage
+ * sections, banners, gallery, links and page images; it needs products in the same run).
  *
  *  - Products, categories and brand from seeds/data/tunwal-catalogue.js
  *  - Images from seeds/data/tunwal-images.json (self-hosted under /assets)
  *  - Demo products/brands/testimonials archived, not deleted
  *  - Homepage media, gallery, technology features and links moved to the real range
  *
- * Run: node seeds/tunwal-catalogue.js
+ * Run: node seeds/tunwal-catalogue.js [--only=products,faqs]
  */
 require('dotenv').config();
 const mongoose = require('mongoose');
@@ -15,7 +19,13 @@ const {
   Brand, Category, Product, ProductVariant, Banner, Gallery, Feature, Testimonial,
   HomepageSection, NavigationMenu, WebsiteSetting, FAQ
 } = require('../models');
-const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES } = require('./data/tunwal-catalogue');
+const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM } = require('./data/tunwal-catalogue');
+const { pricesShown } = require('../middleware/hidePrices');
+
+const ONLY = ((process.argv.find((a) => a.startsWith('--only=')) || '').slice(7)).split(',').filter(Boolean);
+const want = (part) => !ONLY.length || ONLY.includes(part);
+// Only the builds the showroom sells (see SOLD_BATTERY_TYPES)
+const soldBuilds = (m) => m.configurations.filter((c) => SOLD_BATTERY_TYPES.includes(c.batteryType));
 const IMAGES = require('./data/tunwal-images.json');
 const { buildProductSeo } = require('../utils/productSeo');
 
@@ -37,8 +47,7 @@ function imageType(entry) {
   return 'gallery';
 }
 
-function buildFaqs(m) {
-  const cfg = m.configurations;
+function buildFaqs(m, cfg = soldBuilds(m)) {
   const range = spread(cfg.map((c) => c.rangeKm));
   const charge = uniq(cfg.map((c) => `${c.chargingTime} (${c.batteryType.toLowerCase()})`)).join(', ');
   const prices = cfg.map((c) => c.exShowroomPrice);
@@ -59,10 +68,15 @@ function buildFaqs(m) {
       question: 'What warranty do I get?',
       answer: `Tunwal gives a ${COMMON.warranty.replace(' manufacturer', '')} on the ${m.name}. Balaji EV Motors handles warranty claims and servicing at our workshop — ask us for the full terms at purchase.`
     },
-    {
-      question: 'What is the on-road price?',
-      answer: `The ${m.name} is listed from ${inr(Math.min(...prices))} ex-showroom. Your on-road price depends on the build, accessories, insurance and any offers — call or WhatsApp us for an exact quote.`
-    }
+    pricesShown()
+      ? {
+          question: 'What is the on-road price?',
+          answer: `The ${m.name} is listed from ${inr(Math.min(...prices))} ex-showroom. Your on-road price depends on the build, accessories, insurance and any offers — call or WhatsApp us for an exact quote.`
+        }
+      : {
+          question: `How much does the ${m.name} cost?`,
+          answer: `Call, WhatsApp or visit us for the current price of the ${m.name}. The on-road price depends on the build, accessories, insurance and any offers, so we give you an exact quote.`
+        }
   ];
 }
 
@@ -70,13 +84,15 @@ async function run() {
   await mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI);
   const verifiedOn = new Date(VERIFIED_ON);
 
+  const bySlug = {};
+  if (want('products')) {
   // ---- brand -------------------------------------------------------------
   const brand = await Brand.findOneAndUpdate(
     { slug: 'tunwal-e-motors' },
     {
       name: 'Tunwal E-Motors',
       slug: 'tunwal-e-motors',
-      description: 'Indian electric two- and three-wheeler manufacturer. Balaji EV Motors is an authorised Tunwal E-Motors dealer.',
+      description: 'Indian electric two- and three-wheeler manufacturer. Balaji EV Motors is an authorised distributor of Tunwal E-Motors Limited.',
       websiteUrl: SITE,
       isActive: true
     },
@@ -100,13 +116,14 @@ async function run() {
   await Category.updateMany({ slug: { $nin: CATEGORIES.map((c) => c.slug) } }, { isActive: false, showWhenEmpty: false });
 
   // ---- products ----------------------------------------------------------
-  const bySlug = {};
   for (const m of MODELS) {
-    const cfg = m.configurations.map((c, i) => ({ ...c, topSpeedKmph: COMMON.topSpeedKmph, sortOrder: i }));
+    const cfg = soldBuilds(m).map((c, i) => ({ ...c, topSpeedKmph: COMMON.topSpeedKmph, sortOrder: i }));
     const range = spread(cfg.map((c) => c.rangeKm));
     const priceFrom = Math.min(...cfg.map((c) => c.exShowroomPrice));
     const chemistries = uniq(cfg.map((c) => c.batteryType));
     const charging = uniq(cfg.map((c) => c.chargingTime));
+    const batteryOptions = chemistries.join(' or ');
+    const batteryCapacity = uniq(cfg.map((c) => (chemistries.length > 1 ? `${c.batteryCapacity} ${c.batteryType.toLowerCase()}` : c.batteryCapacity))).join(' · ');
     const imgs = (IMAGES.products[m.slug] || []).map((e, i) => ({ url: e.url, alt: e.alt, type: imageType(e), sortOrder: i, publicId: '' }));
 
     const doc = {
@@ -137,7 +154,7 @@ async function run() {
         motorType: COMMON.motorType,
         operatingVoltage: m.operatingVoltage,
         batteryType: chemistries.join(' / '),
-        batteryCapacity: m.batteryCapacity,
+        batteryCapacity,
         chargingTime: charging.join(' / ').replace(/ h \/ /g, ' / '),
         brakeType: m.brakes,
         tyreType: m.tyres,
@@ -150,14 +167,14 @@ async function run() {
       specifications: [
         { label: 'Segment', value: m.segment, group: 'General' },
         { label: 'Reverse gear', value: m.reverseGear ? 'Yes' : 'No', group: 'General' },
-        { label: 'Battery options', value: m.batteryOptions, group: 'Battery & charging' }
+        { label: 'Battery options', value: batteryOptions, group: 'Battery & charging' }
       ],
-      batteryChargingInfo: `${m.name} runs a ${m.operatingVoltage} system with ${m.batteryOptions.toLowerCase()} batteries (${m.batteryCapacity}). It charges from a standard household socket — lead-acid in about 7–8 hours${chemistries.includes('Lithium-ion') ? ', lithium-ion in about 4–5 hours' : ''}.`,
+      batteryChargingInfo: `${m.name} runs a ${m.operatingVoltage} system with ${batteryOptions.toLowerCase()} batteries (${batteryCapacity}). It charges from a standard household socket${chemistries.length > 1 ? ` — ${cfg.map((c) => `${c.batteryType.toLowerCase()} in about ${c.chargingTime.replace(/ h$/, ' hours')}`).filter((v, i, all) => all.indexOf(v) === i).join(', ')}` : ` in about ${charging.join(' / ').replace(/ h$/, ' hours')}`}.`,
       warrantyInfo: `${COMMON.warranty[0].toUpperCase()}${COMMON.warranty.slice(1)} from Tunwal E-Motors. Claims, servicing and genuine parts through Balaji EV Motors.`,
       images: imgs,
       videos: m.videos.map((v) => ({ ...v, source: 'youtube', thumbnail: '' })),
       brochure: { url: '', publicId: '', filename: '' },
-      faqs: buildFaqs(m),
+      faqs: buildFaqs(m, cfg),
       featured: m.featured,
       isNewArrival: false,
       isPopular: m.featured,
@@ -179,6 +196,9 @@ async function run() {
     console.log(`  ✓ ${m.name.padEnd(16)} ${inr(priceFrom).padStart(10)}  ${range.label} km  ${imgs.length} images`);
   }
 
+  }
+
+  if (want('home')) {
   // Demo products are archived (kept for reference), their colour variants switched off
   const demo = await Product.find({ slug: { $nin: MODELS.map((m) => m.slug) } }).select('_id slug');
   await Product.updateMany({ _id: { $in: demo.map((d) => d._id) } }, { status: 'archived', featured: false });
@@ -191,7 +211,7 @@ async function run() {
 
   // Section copy that referred to demo listings, bikes or generated showroom images
   const SECTION_COPY = {
-    featured_products: { subtitle: 'Our most-asked-for Tunwal models — real specifications and ex-showroom prices.' },
+    featured_products: { subtitle: 'Our most-asked-for Tunwal models — real specifications, range and battery details.' },
     category_grid: { eyebrow: 'The Tunwal range', subtitle: 'Electric scooters for the daily commute, three-wheelers for independent mobility and utility EVs for work — see them side by side at our showroom.' },
     product_showcase: { heading: 'See every angle.', subtitle: 'Studio photography of each Tunwal model we sell.' },
     // no photograph until real showroom photos are uploaded — the section stages the range instead
@@ -216,14 +236,14 @@ async function run() {
       title: 'Tunwal range hero',
       placement: 'hero',
       heroStyle: 'studio', // the hero rotates the featured models; the poster is its Admin preview and fallback
-      eyebrow: 'Authorised Tunwal E-Motors dealer',
+      eyebrow: 'Authorised Distributor of Tunwal E-Motors Limited',
       heading: 'The Future Moves Electric.',
       subtitle: 'The full Tunwal range of electric scooters, three-wheelers and utility EVs — with test rides, honest advice and service under one roof.',
       ...poster('tunwal-range', 'Tunwal Lithino Pro, Storm XL and Roma N electric scooters'),
       buttonOneText: 'Explore Vehicles',
       buttonOneUrl: '/electric-vehicles',
-      buttonTwoText: 'Book a Test Ride',
-      buttonTwoUrl: '/book-test-ride',
+      buttonTwoText: 'Visit Showroom',
+      buttonTwoUrl: SHOWROOM.mapsUrl,
       status: 'published',
       displayOrder: 1
     },
@@ -291,10 +311,13 @@ async function run() {
   gallery.forEach((g, i) => { g.sortOrder = i + 1; g.isActive = true; });
   for (const g of gallery) await Gallery.findOneAndUpdate({ 'image.url': g.image.url }, g, { upsert: true, setDefaultsOnInsert: true });
 
+  }
+
+  if (want('features')) {
   // Technology features — what the range actually offers, with real photos
   const tech = [
-    { icon: 'battery', heading: 'Lead-acid or lithium-ion', description: 'Every model has a lead-acid build. Lithino Pro, Storm Advance and E-Boat are also offered with a 30 Ah lithium-ion pack for faster 4–5 hour charging.', image: '/assets/products/lithino-pro/lithino-pro-side.webp' },
-    { icon: 'zap', heading: 'Charge at home', description: 'All models charge from a standard household socket — about 7–8 hours for lead-acid, 4–5 hours for lithium-ion.', image: '/assets/lifestyle/tunwal-rider-home.webp' },
+    { icon: 'battery', heading: 'Dependable lead-acid batteries', description: 'Every model we sell runs on a lead-acid battery — proven, affordable and easy to service or replace at our workshop.', image: '/assets/products/lithino-pro/lithino-pro-side.webp' },
+    { icon: 'zap', heading: 'Charge at home', description: 'All models charge from a standard household socket in about 7–8 hours.', image: '/assets/lifestyle/tunwal-rider-home.webp' },
     { icon: 'gauge', heading: 'No licence, no registration', description: 'The range is low-speed (25 km/h top speed), so riders need no driving licence and the vehicle needs no registration.', image: '/assets/lifestyle/tunwal-rider-forest-road.webp' },
     { icon: 'shield', heading: 'Built for everyday roads', description: 'Alloy wheels, tubeless tyres with auto cut-off and IP65 water resistance across the range.', image: '/assets/products/alfa-pro/alfa-pro-side.webp' },
     { icon: 'lock', heading: 'Practical details', description: 'USB charging, remote lock key and anti-theft alarm on most models — we will show you which model has what.', image: '/assets/products/storm-xl/storm-xl-handlebar.webp' }
@@ -302,18 +325,33 @@ async function run() {
   await Feature.deleteMany({ group: 'technology' });
   await Feature.insertMany(tech.map((t, i) => ({ group: 'technology', icon: t.icon, heading: t.heading, description: t.description, image: { url: t.image, alt: t.heading, publicId: '' }, sortOrder: i + 1, isActive: true })));
 
+  }
+
+  if (want('home')) {
   // Testimonials: demo entries are hidden; only real customer reviews should be approved.
   await Testimonial.updateMany({ isDemoData: true }, { status: 'hidden' });
 
-  // FAQs about the range (general, verifiable)
+  }
+
+  if (want('faqs')) {
+  // FAQs about the range (general, verifiable). Earlier wordings are switched off.
+  const RETIRED_FAQS = [
+    'Is Balaji EV Motors an authorised Tunwal dealer?',
+    'Are the prices on the website on-road prices?',
+    'Lead-acid or lithium-ion — which should I choose?'
+  ];
+  await FAQ.updateMany({ question: { $in: RETIRED_FAQS } }, { isActive: false });
   const faqs = [
-    { question: 'Is Balaji EV Motors an authorised Tunwal dealer?', answer: 'Yes. We are an authorised Tunwal E-Motors dealer — we sell, register warranty for and service the Tunwal range.', category: 'General' },
+    { question: 'Is Balaji EV Motors an authorised Tunwal distributor?', answer: 'Yes. Balaji EV Motors is an authorised distributor of Tunwal E-Motors Limited — we sell, register warranty for and service the Tunwal range.', category: 'General' },
     { question: 'Do Tunwal scooters need a licence or registration?', answer: 'The Tunwal models we sell are low-speed EVs with a 25 km/h top speed, so they need no driving licence and no vehicle registration.', category: 'Buying' },
-    { question: 'Are the prices on the website on-road prices?', answer: 'No — prices shown are Tunwal\'s ex-showroom prices. The on-road price depends on the build, insurance, accessories and current offers. Ask us for an exact quote.', category: 'Buying' },
-    { question: 'Lead-acid or lithium-ion — which should I choose?', answer: 'Lead-acid builds cost less up front and take about 7–8 hours to charge. Lithium-ion (offered on selected models) charges in about 4–5 hours and is lighter. We will help you choose based on your daily distance and charging access.', category: 'Battery' }
+    { question: 'How do I get the price of a Tunwal model?', answer: 'Call, WhatsApp or visit our showroom. The on-road price depends on the model, insurance, accessories and current offers, so we give you an exact quote.', category: 'Buying' },
+    { question: 'What battery do your Tunwal models use?', answer: 'Every model we sell runs on a lead-acid battery that charges from a household socket in about 7–8 hours. We service and replace batteries at our workshop.', category: 'Battery' }
   ];
   for (const [i, f] of faqs.entries()) await FAQ.findOneAndUpdate({ question: f.question }, { ...f, sortOrder: i + 1, isActive: true }, { upsert: true, setDefaultsOnInsert: true });
 
+  }
+
+  if (want('home')) {
   // Links: /vehicles moved to /electric-vehicles
   for (const menu of await NavigationMenu.find()) {
     const fix = (items = []) => items.forEach((it) => {
@@ -325,24 +363,38 @@ async function run() {
     await menu.save();
   }
 
-  // Dealer identity
+  }
+
+  if (want('settings')) {
+  // Business identity and showroom
   const settings = await WebsiteSetting.findOne({ key: 'global' });
   if (settings) {
-    settings.tagline = 'Authorised Tunwal E-Motors dealer';
+    settings.tagline = 'Authorised Distributor of Tunwal E-Motors Limited';
+    settings.address = SHOWROOM.address;
+    settings.city = SHOWROOM.city;
+    settings.googleMapsLink = SHOWROOM.mapsUrl;
+    // placeholder social links (bare domains) are cleared until real profiles are given
+    const social = settings.social?.toObject?.() || settings.social || {};
+    for (const [k, v] of Object.entries(social)) if (/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(String(v || ''))) social[k] = '';
+    settings.social = social;
+    settings.markModified('social');
     settings.footer = {
       ...(settings.footer?.toObject?.() || settings.footer || {}),
-      aboutText: 'Balaji EV Motors is an authorised Tunwal E-Motors dealer — electric scooters, three-wheelers and utility EVs, with test rides, batteries and after-sales service under one roof.'
+      aboutText: 'Balaji EV Motors is an authorised distributor of Tunwal E-Motors Limited — electric scooters, three-wheelers and utility EVs, with test rides, batteries and after-sales service under one roof in Pandesara, Surat.'
     };
     settings.markModified('footer');
     settings.seo = {
       ...(settings.seo?.toObject?.() || settings.seo || {}),
-      siteTitle: 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer',
-      defaultDescription: 'Authorised Tunwal E-Motors dealer: electric scooters, three-wheelers and utility EVs with ex-showroom prices, comparison, EMI help, test rides and after-sales service.'
+      siteTitle: 'Balaji EV Motors | Authorised Distributor of Tunwal E-Motors',
+      defaultDescription: 'Authorised distributor of Tunwal E-Motors Limited in Surat: Tunwal electric scooters, three-wheelers and utility EVs with comparison, test rides and after-sales service.'
     };
     settings.markModified('seo');
     await settings.save();
   }
 
+  }
+
+  if (want('home')) {
   // Blog covers and page heroes: real photography instead of generated images
   const BLOG_COVERS = {
     'choose-right-electric-scooter-daily-commute': '/assets/lifestyle/tunwal-rider-forest-road.webp',
@@ -355,7 +407,9 @@ async function run() {
   await mongoose.connection.db.collection('websitepages').updateOne({ slug: 'about' }, { $set: { 'heroImage.url': '/assets/lifestyle/tunwal-riders-country-road.webp', 'heroImage.alt': 'Riders on Tunwal electric scooters' } });
   await mongoose.connection.db.collection('websitepages').updateOne({ slug: 'service-support' }, { $set: { 'heroImage.url': '/assets/lifestyle/tunwal-rider-forest-road.webp', 'heroImage.alt': 'Rider on a Tunwal electric scooter' } });
 
-  console.log('Tunwal catalogue applied.');
+  }
+
+  console.log(`Tunwal catalogue applied${ONLY.length ? ` (${ONLY.join(', ')})` : ''}.`);
   await mongoose.disconnect();
 }
 
