@@ -10,6 +10,7 @@ const { buildProductSeo } = require('../utils/productSeo');
   await connectDB();
   const products = await Product.find().populate('category', 'name slug').populate('brand', 'name').lean();
   for (const p of products) {
+    if (p.seo && p.seo.auto === false) continue; // edited by hand in Admin — keep it
     const seo = await buildProductSeo(p);
     await Product.updateOne({ _id: p._id }, { $set: { seo } });
     if (p.status === 'published') console.log(`  ${p.name.padEnd(18)} ${seo.title}\n  ${' '.repeat(18)} ${seo.description}`);

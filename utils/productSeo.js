@@ -36,7 +36,6 @@ async function buildProductSeo(p) {
     p.category && !p.category.name ? Category.findById(p.category).select('name slug').lean() : p.category,
     p.brand && !p.brand.name ? Brand.findById(p.brand).select('name').lean() : p.brand
   ]);
-  const site = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
   const brandName = (brand?.name || '').replace(/\s*E-?Motors$/i, '').trim(); // "Tunwal E-Motors" → "Tunwal"
   const full = [brandName, p.name].filter(Boolean).join(' ');
   const noun = nounFor(category?.name, p.productType);
@@ -77,8 +76,10 @@ async function buildProductSeo(p) {
   ]).slice(0, 14);
 
   const mainImage = (p.images || []).find((i) => i.type === 'main') || (p.images || [])[0];
-  const canonicalUrl = `${site}/electric-vehicles/${p.slug}`;
-  const ogImage = mainImage?.url ? (mainImage.url.startsWith('http') ? mainImage.url : `${site}${mainImage.url}`) : '';
+  // Stored as site paths: the website adds its own address, so a product saved from any
+  // machine (local or live — they share one database) never stores localhost.
+  const canonicalUrl = `/electric-vehicles/${p.slug}`;
+  const ogImage = mainImage?.url || '';
 
   return { title, description, keywords, canonicalUrl, ogImage, auto: true };
 }
