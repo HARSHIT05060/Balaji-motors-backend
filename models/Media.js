@@ -17,7 +17,7 @@ const mediaSchema = new mongoose.Schema(
     width: { type: Number, default: null },
     height: { type: Number, default: null },
     size: { type: Number, default: 0 },
-    provider: { type: String, enum: ['cloudinary', 'local', 'external'], default: 'local' },
+    provider: { type: String, enum: ['local', 'external'], default: 'local' },
     uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'AdminUser', default: null }
   },
   { timestamps: true }

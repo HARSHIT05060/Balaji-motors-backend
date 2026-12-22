@@ -3,7 +3,9 @@ const { sendSuccess } = require('../utils/apiResponse');
 const {
   Product,
   Category,
+  Brand,
   Enquiry,
+  DealerEnquiry,
   TestRideBooking,
   Testimonial,
   ActivityLog,
@@ -17,6 +19,7 @@ const getDashboardStats = asyncHandler(async (req, res) => {
     publishedProducts,
     draftProducts,
     totalCategories,
+    totalBrands,
     totalEnquiries,
     newEnquiries,
     totalBookings,
@@ -26,22 +29,27 @@ const getDashboardStats = asyncHandler(async (req, res) => {
     publishedBlogs,
     recentEnquiries,
     recentBookings,
-    recentActivity
+    recentActivity,
+    totalDealerEnquiries,
+    newDealerEnquiries
   ] = await Promise.all([
     Product.countDocuments(),
     Product.countDocuments({ status: 'published' }),
     Product.countDocuments({ status: 'draft' }),
     Category.countDocuments({ isActive: true }),
+    Brand.countDocuments({ isActive: true }),
     Enquiry.countDocuments(),
     Enquiry.countDocuments({ status: 'new' }),
     TestRideBooking.countDocuments(),
     TestRideBooking.countDocuments({ status: 'scheduled' }),
     Testimonial.countDocuments(),
-    Banner.countDocuments({ status: 'published' }),
+    Banner.countDocuments({ placement: 'hero' }),
     Blog.countDocuments({ status: 'published' }),
     Enquiry.find().sort({ createdAt: -1 }).limit(6).select('enquiryId name phone productName source status createdAt'),
     TestRideBooking.find().sort({ createdAt: -1 }).limit(6).select('bookingId name phone productName preferredDate preferredTime status createdAt'),
-    ActivityLog.find().sort({ createdAt: -1 }).limit(10)
+    ActivityLog.find().sort({ createdAt: -1 }).limit(10),
+    DealerEnquiry.countDocuments(),
+    DealerEnquiry.countDocuments({ status: 'new' })
   ]);
 
   return sendSuccess(res, {
@@ -50,13 +58,16 @@ const getDashboardStats = asyncHandler(async (req, res) => {
       publishedProducts,
       draftProducts,
       totalCategories,
+      totalBrands,
       totalEnquiries,
       newEnquiries,
       totalBookings,
       scheduledBookings,
       totalTestimonials,
       publishedBanners,
-      publishedBlogs
+      publishedBlogs,
+      totalDealerEnquiries,
+      newDealerEnquiries
     },
     recentEnquiries,
     recentBookings,

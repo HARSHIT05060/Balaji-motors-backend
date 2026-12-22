@@ -40,6 +40,10 @@ const bannerSchema = new mongoose.Schema(
     buttonOneUrl: { type: String, default: '' },
     buttonTwoText: { type: String, default: '' },
     buttonTwoUrl: { type: String, default: '' },
+    // Homepage hero only. studio: the site stages the featured models itself (rotating, with
+    // spec chips) and the image is just the poster used in Admin and as a fallback.
+    // photo: the desktop/mobile image fills the hero behind the text.
+    heroStyle: { type: String, enum: ['studio', 'photo'], default: 'photo' },
     textAlignment: { type: String, enum: ['left', 'center', 'right'], default: 'left' },
     backgroundColor: { type: String, default: '#0B2924' },
     overlayOpacity: { type: Number, min: 0, max: 1, default: 0.35 },

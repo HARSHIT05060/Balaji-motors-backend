@@ -4,6 +4,21 @@ const { Product, ProductVariant } = require('../models');
 const { parsePagination, buildPaginationMeta, escapeRegex } = require('../utils/queryBuilder');
 const { slugify } = require('../utils/slugify');
 const { logActivity } = require('../utils/activityLogger');
+const { buildProductSeo, lowestPrice } = require('../utils/productSeo');
+
+// Prices and SEO are derived, not typed: the "from" price is the lowest build price when
+// none is given, and SEO is rebuilt from the product's data on every save.
+const fillStartingPrice = (data) => {
+  if (!data.pricing) data.pricing = {};
+  const empty = (v) => v === undefined || v === null || v === '';
+  if (empty(data.pricing.startingPrice)) data.pricing.startingPrice = lowestPrice({ ...data, pricing: { ...data.pricing, startingPrice: null } });
+};
+const refreshSeo = async (product) => {
+  const seo = await buildProductSeo(product.toObject ? product.toObject() : product);
+  await Product.updateOne({ _id: product._id }, { $set: { seo } });
+  if (product.set) product.set('seo', seo);
+  return product;
+};
 
 const listProducts = asyncHandler(async (req, res) => {
   const { page, limit, skip } = parsePagination(req.query);
@@ -51,11 +66,10 @@ const createProduct = asyncHandler(async (req, res) => {
   const data = { ...req.body };
   data.slug = slugify(data.slug || data.name);
   data.sku = String(data.sku || `${data.slug.toUpperCase().slice(0, 12)}-${Date.now().toString().slice(-4)}`).toUpperCase();
-  if (!data.pricing) data.pricing = {};
-  if (data.pricing.startingPrice === undefined || data.pricing.startingPrice === null || data.pricing.startingPrice === '') {
-    data.pricing.startingPrice = data.pricing.offerPrice || data.pricing.exShowroomPrice || data.pricing.regularPrice || null;
-  }
+  delete data.seo;
+  fillStartingPrice(data);
   const product = await Product.create(data);
+  await refreshSeo(product);
   await logActivity({
     req,
     action: 'CREATE',
@@ -70,6 +84,8 @@ const updateProduct = asyncHandler(async (req, res) => {
   const data = { ...req.body };
   if (data.slug) data.slug = slugify(data.slug);
   if (data.sku) data.sku = String(data.sku).toUpperCase().trim();
+  delete data.seo;
+  if (data.pricing || data.configurations) fillStartingPrice(data);
   const product = await Product.findByIdAndUpdate(req.params.id, data, {
     new: true,
     runValidators: true
@@ -79,6 +95,7 @@ const updateProduct = asyncHandler(async (req, res) => {
     .populate({ path: 'variants', options: { sort: { sortOrder: 1 } } });
 
   if (!product) throw new AppError('Product not found', 404);
+  await refreshSeo(product);
   await logActivity({
     req,
     action: 'UPDATE',

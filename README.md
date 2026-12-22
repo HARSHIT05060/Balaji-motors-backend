@@ -1,6 +1,6 @@
 # Balaji EV Motors — API & CMS backend
 
-Express + MongoDB (Mongoose) API for the Balaji EV Motors website and its Admin CMS: products and builds, categories, banners, homepage sections, gallery, enquiries, test-ride bookings, pages, blog and settings. JWT auth with roles; uploads go to Cloudinary, or to `/uploads` locally.
+Express + MongoDB (Mongoose) API for the Balaji EV Motors website and its Admin CMS: products and builds, categories, banners, homepage sections, gallery, enquiries, test-ride bookings, pages, blog and settings. JWT auth with roles. Uploaded files are stored on this server's disk (no third-party media host).
 
 The website is the companion repository **Balaji-ev-motors-frontend**.
 
@@ -15,7 +15,15 @@ node seeds/tunwal-catalogue.js   # the Tunwal E-Motors range, images, gallery, h
 npm run dev                 # http://localhost:5000
 ```
 
-Requires Node 18+ and MongoDB (`MONGODB_URI`).
+Requires Node 18+ and MongoDB (`MONGODB_URI` — the live site uses MongoDB Atlas).
+
+## Uploads
+
+Files uploaded in Admin are saved to `UPLOAD_DIR` (default `uploads/`) in `<year>/<month>/` folders and served at `/uploads/...`; the website proxies that path, so the database stores site-relative URLs. On the server:
+
+- set `UPLOAD_DIR` to a folder outside the app (e.g. `/var/www/balaji-uploads`) so deploys don't delete it;
+- back that folder up together with the database;
+- if Nginx sits in front, allow uploads with `client_max_body_size 25m;`.
 
 ### Seeds
 
@@ -29,7 +37,7 @@ Product data lives in `seeds/data/tunwal-catalogue.js`; image credits in `seeds/
 
 ## Admin
 
-`http://localhost:3000/admin/login` with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` from `.env`. **Change the seeded password and `JWT_SECRET` before going live** — the values in `.env.example` are public.
+`http://localhost:3000/admin/login` with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` from `.env`. Use a strong admin password and a random `JWT_SECRET` on every server.
 
 ## API
 

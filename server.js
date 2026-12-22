@@ -9,7 +9,7 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 
 const connectDB = require('./config/db');
-const { uploadsDir } = require('./middleware/upload');
+const { uploadsDir } = require('./config/storage');
 const { sanitizeRequest, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const publicRoutes = require('./routes/publicRoutes');
 const adminRoutes = require('./routes/adminRoutes');
@@ -62,8 +62,18 @@ const apiLimiter = rateLimit({
 });
 app.use('/api', apiLimiter);
 
-// Serve uploaded media in local fallback mode
-app.use('/uploads', express.static(uploadsDir));
+// Uploaded media, stored on this server (see config/storage.js). Files never change once
+// written (names are unique), so they can be cached for a long time. The sandbox CSP stops
+// an uploaded SVG or PDF from running scripts if someone opens it directly.
+app.use(
+  '/uploads',
+  (req, res, next) => {
+    res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self'; sandbox");
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    next();
+  },
+  express.static(uploadsDir, { maxAge: '30d', immutable: true, index: false, dotfiles: 'ignore' })
+);
 
 // Health check
 app.get('/api/health', (req, res) => {

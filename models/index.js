@@ -11,6 +11,7 @@ module.exports = {
   Gallery: require('./Gallery'),
   FAQ: require('./FAQ'),
   Enquiry: require('./Enquiry'),
+  DealerEnquiry: require('./DealerEnquiry'),
   TestRideBooking: require('./TestRideBooking'),
   Blog: require('./Blog'),
   BlogCategory: require('./BlogCategory'),

@@ -21,11 +21,17 @@ const dashboardCtrl = require('../controllers/dashboardController');
 const productCtrl = require('../controllers/productController');
 const variantCtrl = require('../controllers/variantController');
 const enquiryCtrl = require('../controllers/enquiryController');
+const dealerCtrl = require('../controllers/dealerEnquiryController');
 const bookingCtrl = require('../controllers/bookingController');
 const mediaCtrl = require('../controllers/mediaController');
 const cmsCtrl = require('../controllers/cmsController');
 
+const { revalidateOnChange } = require('../utils/revalidate');
+
 const router = express.Router();
+
+// any successful change in Admin refreshes the website's cached pages
+router.use(revalidateOnChange);
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -179,6 +185,13 @@ router.put('/enquiries/:id', enquiryRoles, enquiryCtrl.updateEnquiry);
 router.delete('/enquiries/:id', adminOnly, enquiryCtrl.deleteEnquiry);
 
 // Test Ride Bookings
+// Dealership applications
+router.get('/dealer-enquiries/export', enquiryRoles, dealerCtrl.exportDealerEnquiriesCsv);
+router.get('/dealer-enquiries', enquiryRoles, dealerCtrl.listDealerEnquiries);
+router.get('/dealer-enquiries/:id', enquiryRoles, dealerCtrl.getDealerEnquiry);
+router.put('/dealer-enquiries/:id', enquiryRoles, dealerCtrl.updateDealerEnquiry);
+router.delete('/dealer-enquiries/:id', adminOnly, dealerCtrl.deleteDealerEnquiry);
+
 router.get('/bookings', enquiryRoles, bookingCtrl.listBookings);
 router.put('/bookings/:id', enquiryRoles, bookingCtrl.updateBooking);
 router.delete('/bookings/:id', adminOnly, bookingCtrl.deleteBooking);

@@ -17,6 +17,7 @@ const {
 } = require('../models');
 const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES } = require('./data/tunwal-catalogue');
 const IMAGES = require('./data/tunwal-images.json');
+const { buildProductSeo } = require('../utils/productSeo');
 
 const inr = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
 const spread = (vals) => {
@@ -170,14 +171,11 @@ async function run() {
         verifiedOn,
         notes: 'Specifications and ex-showroom prices as published by the manufacturer. Range figures are manufacturer claims.'
       },
-      pendingConfirmation: [...m.pendingConfirmation, LISTED_COLOURS],
-      seo: {
-        title: `Tunwal ${m.name} — price ${inr(priceFrom)}, ${range.label} km range | Balaji EV Motors`,
-        description: `${m.tagline} Tunwal ${m.name}: ${range.label} km claimed range, ${COMMON.topSpeedKmph} km/h, ${chemistries.join(' or ').toLowerCase()} battery, from ${inr(priceFrom)} ex-showroom. Test ride at Balaji EV Motors.`,
-        ogImage: imgs[0]?.url || ''
-      }
+      pendingConfirmation: [...m.pendingConfirmation, LISTED_COLOURS]
     };
     bySlug[m.slug] = await Product.findOneAndUpdate({ slug: m.slug }, doc, { upsert: true, new: true, setDefaultsOnInsert: true, runValidators: true });
+    // SEO is generated from the product data, the same way Admin saves do
+    await Product.updateOne({ _id: bySlug[m.slug]._id }, { $set: { seo: await buildProductSeo(bySlug[m.slug].toObject()) } });
     console.log(`  ✓ ${m.name.padEnd(16)} ${inr(priceFrom).padStart(10)}  ${range.label} km  ${imgs.length} images`);
   }
 
@@ -205,25 +203,49 @@ async function run() {
   };
   for (const [type, set] of Object.entries(SECTION_COPY)) await HomepageSection.updateMany({ type }, set);
 
-  const hero = await Banner.findOne({ placement: 'hero' }).sort({ displayOrder: 1 });
-  const heroDoc = {
-    title: 'Tunwal range hero',
-    placement: 'hero',
-    eyebrow: 'Authorised Tunwal E-Motors dealer',
-    heading: 'The Future Moves Electric.',
-    subtitle: 'The full Tunwal range of electric scooters, three-wheelers and utility EVs — with test rides, honest advice and service under one roof.',
-    // No photograph: the hero stages the featured models' studio shots itself.
-    desktopImage: { url: '', alt: '', publicId: '' },
-    mobileImage: { url: '', alt: '', publicId: '' },
-    buttonOneText: 'Explore Vehicles',
-    buttonOneUrl: '/electric-vehicles',
-    buttonTwoText: 'Book a Test Ride',
-    buttonTwoUrl: '/book-test-ride',
-    status: 'published',
-    displayOrder: 1
-  };
-  if (hero) await Banner.updateOne({ _id: hero._id }, heroDoc); else await Banner.create(heroDoc);
-  await Banner.updateMany({ placement: 'hero', _id: { $ne: hero?._id } }, { status: 'draft' });
+  // Two hero banners, each with a poster made from the studio cut-outs
+  // (frontend/tools/banner-posters). Only one hero shows at a time: the range hero is
+  // published; the utility campaign is ready to swap in from Admin → Banners.
+  const poster = (name, alt) => ({
+    desktopImage: { url: `/assets/banners/${name}-desktop.webp`, alt, publicId: '' },
+    mobileImage: { url: `/assets/banners/${name}-mobile.webp`, alt, publicId: '' }
+  });
+  const HEROES = [
+    {
+      internalName: 'hero-main-flagship',
+      title: 'Tunwal range hero',
+      placement: 'hero',
+      heroStyle: 'studio', // the hero rotates the featured models; the poster is its Admin preview and fallback
+      eyebrow: 'Authorised Tunwal E-Motors dealer',
+      heading: 'The Future Moves Electric.',
+      subtitle: 'The full Tunwal range of electric scooters, three-wheelers and utility EVs — with test rides, honest advice and service under one roof.',
+      ...poster('tunwal-range', 'Tunwal Lithino Pro, Storm XL and Roma N electric scooters'),
+      buttonOneText: 'Explore Vehicles',
+      buttonOneUrl: '/electric-vehicles',
+      buttonTwoText: 'Book a Test Ride',
+      buttonTwoUrl: '/book-test-ride',
+      status: 'published',
+      displayOrder: 1
+    },
+    {
+      internalName: 'hero-showroom-slide',
+      title: 'Three-wheelers & utility campaign',
+      placement: 'hero',
+      heroStyle: 'photo',
+      eyebrow: 'Three-wheelers & utility EVs',
+      heading: 'Built for Every Errand.',
+      subtitle: 'Storm Advance three-wheelers with reverse gear, and the E-Boat utility EV rated for 150–200 kg — no driving licence needed for any of them.',
+      ...poster('tunwal-utility', 'Tunwal Storm Advance 1, Storm Advance 2 and E-Boat'),
+      buttonOneText: 'See Three-Wheelers',
+      buttonOneUrl: '/categories/electric-three-wheelers',
+      buttonTwoText: 'View the E-Boat',
+      buttonTwoUrl: '/electric-vehicles/e-boat',
+      status: 'draft',
+      displayOrder: 2
+    }
+  ];
+  for (const h of HEROES) await Banner.findOneAndUpdate({ internalName: h.internalName }, h, { upsert: true, setDefaultsOnInsert: true });
+  await Banner.updateMany({ placement: 'hero', internalName: { $nin: HEROES.map((h) => h.internalName) } }, { status: 'draft' });
   await Banner.updateMany({ placement: 'promo' }, {
     desktopImage: { url: '/assets/lifestyle/tunwal-riders-country-road.webp', alt: 'Riders on Tunwal electric scooters', publicId: '' },
     mobileImage: { url: '/assets/lifestyle/tunwal-riders-country-road.webp', alt: 'Riders on Tunwal electric scooters', publicId: '' },
