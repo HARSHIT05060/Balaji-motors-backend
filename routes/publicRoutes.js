@@ -4,8 +4,10 @@ const publicCtrl = require('../controllers/publicController');
 const { submitPublicEnquiry } = require('../controllers/enquiryController');
 const { submitPublicBooking } = require('../controllers/bookingController');
 const { submitDealerEnquiry } = require('../controllers/dealerEnquiryController');
+const { hidePrices } = require('../middleware/hidePrices');
 
 const router = express.Router();
+router.use(hidePrices);
 
 const formLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
