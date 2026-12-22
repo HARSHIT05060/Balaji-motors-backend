@@ -192,7 +192,7 @@ async function seed() {
         name: 'Electric Scooters',
         slug: 'electric-scooters',
         description: 'Silent, agile urban electric scooters built for daily commutes with smart battery convenience.',
-        image: { url: '/images/scooter-silver.svg', alt: 'Electric Scooters' },
+        image: { url: '', alt: 'Electric Scooters' },
         displayOrder: 1,
         isActive: true
       },
@@ -200,7 +200,7 @@ async function seed() {
         name: 'Electric Bikes',
         slug: 'electric-bikes',
         description: 'Sporty zero-emission electric motorcycles designed for longer city and highway stretches.',
-        image: { url: '/images/cat-bike.svg', alt: 'Electric Bikes' },
+        image: { url: '', alt: 'Electric Bikes' },
         displayOrder: 2,
         isActive: true
       },
@@ -208,7 +208,7 @@ async function seed() {
         name: 'Electric Three-Wheelers',
         slug: 'electric-three-wheelers',
         description: 'Dependable passenger and utility electric three-wheelers built for low operating costs.',
-        image: { url: '/images/cat-three-wheeler.svg', alt: 'Electric Three-Wheelers' },
+        image: { url: '', alt: 'Electric Three-Wheelers' },
         displayOrder: 3,
         isActive: true
       },
@@ -216,7 +216,7 @@ async function seed() {
         name: 'Batteries & Chargers',
         slug: 'batteries-chargers',
         description: 'Genuine LFP lithium-ion battery packs, smart BMS replacements, and home fast chargers.',
-        image: { url: '/images/cat-battery.svg', alt: 'EV Batteries and Chargers' },
+        image: { url: '', alt: 'EV Batteries and Chargers' },
         displayOrder: 4,
         isActive: true
       },
@@ -224,7 +224,7 @@ async function seed() {
         name: 'EV Accessories',
         slug: 'ev-accessories',
         description: 'Helmets, floor mats, charging cables, guards, and genuine Balaji dealership accessories.',
-        image: { url: '/images/cockpit.svg', alt: 'EV Accessories' },
+        image: { url: '', alt: 'EV Accessories' },
         displayOrder: 5,
         showWhenEmpty: true,
         isActive: true
@@ -312,10 +312,10 @@ async function seed() {
       batteryChargingInfo: 'All battery ratings, charging duration, and warranty terms must be verified against the actual vehicle datasheet before publishing live.',
       warrantyInfo: 'Configure manufacturer battery, motor, and vehicle warranty coverage directly from the Admin Product Editor.',
       images: [
-        { url: '/images/scooter-silver.svg', alt: 'Demo Scooter Prime Silver', type: 'main', sortOrder: 0 },
-        { url: '/images/cockpit.svg', alt: 'Demo Cockpit View', type: 'detail', sortOrder: 1 },
-        { url: '/images/cat-charging.svg', alt: 'Smart Charging View', type: 'lifestyle', sortOrder: 2 },
-        { url: '/images/scooter-rear.svg', alt: 'Rear Profile View', type: 'rear', sortOrder: 3 }
+        { url: '', alt: 'Demo Scooter Prime Silver', type: 'main', sortOrder: 0 },
+        { url: '', alt: 'Demo Cockpit View', type: 'detail', sortOrder: 1 },
+        { url: '', alt: 'Smart Charging View', type: 'lifestyle', sortOrder: 2 },
+        { url: '', alt: 'Rear Profile View', type: 'rear', sortOrder: 3 }
       ],
       featured: true,
       isNewArrival: true,
@@ -337,11 +337,11 @@ async function seed() {
       sku: 'BEM-DEMO-001-SLV',
       color: { name: 'Lunar Silver', hex: '#D0D6D3' },
       pricing: { regularPrice: 124999, offerPrice: 114999 },
-      mainImage: { url: '/images/scooter-silver.svg', alt: 'Lunar Silver' },
+      mainImage: { url: '', alt: 'Lunar Silver' },
       images: [
-        { url: '/images/scooter-silver.svg', alt: 'Lunar Silver 3/4 View', sortOrder: 0 },
-        { url: '/images/scooter-rear.svg', alt: 'Lunar Silver Rear View', sortOrder: 1 },
-        { url: '/images/cockpit.svg', alt: 'Lunar Silver Cockpit', sortOrder: 2 }
+        { url: '', alt: 'Lunar Silver 3/4 View', sortOrder: 0 },
+        { url: '', alt: 'Lunar Silver Rear View', sortOrder: 1 },
+        { url: '', alt: 'Lunar Silver Cockpit', sortOrder: 2 }
       ],
       availability: 'in_stock',
       sortOrder: 0,
@@ -354,10 +354,10 @@ async function seed() {
       sku: 'BEM-DEMO-001-EMR',
       color: { name: 'Forest Emerald', hex: '#1B5E4B' },
       pricing: { regularPrice: 126999, offerPrice: 116999 },
-      mainImage: { url: '/images/scooter-emerald.svg', alt: 'Forest Emerald' },
+      mainImage: { url: '', alt: 'Forest Emerald' },
       images: [
-        { url: '/images/scooter-emerald.svg', alt: 'Forest Emerald 3/4 View', sortOrder: 0 },
-        { url: '/images/cat-charging.svg', alt: 'Forest Emerald Charging', sortOrder: 1 }
+        { url: '', alt: 'Forest Emerald 3/4 View', sortOrder: 0 },
+        { url: '', alt: 'Forest Emerald Charging', sortOrder: 1 }
       ],
       availability: 'in_stock',
       sortOrder: 1,
@@ -370,10 +370,10 @@ async function seed() {
       sku: 'BEM-DEMO-001-OBS',
       color: { name: 'Obsidian Red', hex: '#1F2423' },
       pricing: { regularPrice: 127999, offerPrice: 117999 },
-      mainImage: { url: '/images/scooter-obsidian.svg', alt: 'Obsidian Red' },
+      mainImage: { url: '', alt: 'Obsidian Red' },
       images: [
-        { url: '/images/scooter-obsidian.svg', alt: 'Obsidian Red Studio View', sortOrder: 0 },
-        { url: '/images/cockpit.svg', alt: 'Obsidian Red Cockpit', sortOrder: 1 }
+        { url: '', alt: 'Obsidian Red Studio View', sortOrder: 0 },
+        { url: '', alt: 'Obsidian Red Cockpit', sortOrder: 1 }
       ],
       availability: 'pre_order',
       sortOrder: 2,
@@ -386,9 +386,9 @@ async function seed() {
       sku: 'BEM-DEMO-001-PRL',
       color: { name: 'Pearl Ivory', hex: '#F3EEE3' },
       pricing: { regularPrice: 124999, offerPrice: 114999 },
-      mainImage: { url: '/images/scooter-pearl.svg', alt: 'Pearl Ivory' },
+      mainImage: { url: '', alt: 'Pearl Ivory' },
       images: [
-        { url: '/images/scooter-pearl.svg', alt: 'Pearl Ivory Studio View', sortOrder: 0 }
+        { url: '', alt: 'Pearl Ivory Studio View', sortOrder: 0 }
       ],
       availability: 'in_stock',
       sortOrder: 3,
@@ -410,8 +410,8 @@ async function seed() {
       pricing: { regularPrice: 92999, offerPrice: 86999, startingPrice: 86999, priceLabel: 'Demo Price (Indicative)' },
       keySpecs: { maxSpeed: 60, rangeKm: 95, motorPower: 'Sample', batteryCapacity: 'Sample', batteryType: 'LFP', chargingTime: 'Verify' },
       images: [
-        { url: '/images/scooter-emerald.svg', alt: 'Demo City Commuter', type: 'main', sortOrder: 0 },
-        { url: '/images/scooter-pearl.svg', alt: 'Ivory Angle', type: 'side', sortOrder: 1 }
+        { url: '', alt: 'Demo City Commuter', type: 'main', sortOrder: 0 },
+        { url: '', alt: 'Ivory Angle', type: 'side', sortOrder: 1 }
       ],
       featured: true,
       isPopular: true,
@@ -425,8 +425,8 @@ async function seed() {
       name: 'Forest Emerald',
       sku: 'BEM-DEMO-002-EMR',
       color: { name: 'Forest Emerald', hex: '#265E4E' },
-      mainImage: { url: '/images/scooter-emerald.svg', alt: 'Emerald' },
-      images: [{ url: '/images/scooter-emerald.svg', alt: 'Emerald View', sortOrder: 0 }],
+      mainImage: { url: '', alt: 'Emerald' },
+      images: [{ url: '', alt: 'Emerald View', sortOrder: 0 }],
       sortOrder: 0
     });
     const vl2 = await ProductVariant.create({
@@ -434,8 +434,8 @@ async function seed() {
       name: 'Nordic Blue',
       sku: 'BEM-DEMO-002-BLU',
       color: { name: 'Nordic Blue', hex: '#376187' },
-      mainImage: { url: '/images/scooter-blue.svg', alt: 'Nordic Blue' },
-      images: [{ url: '/images/scooter-blue.svg', alt: 'Blue View', sortOrder: 0 }],
+      mainImage: { url: '', alt: 'Nordic Blue' },
+      images: [{ url: '', alt: 'Blue View', sortOrder: 0 }],
       sortOrder: 1
     });
     cityLite.variants = [vl1._id, vl2._id];
@@ -452,7 +452,7 @@ async function seed() {
       description: 'Replace this demo motorcycle with your dealership’s verified electric bike models, technical sheets, and brochure PDFs.',
       pricing: { regularPrice: 164999, offerPrice: 154999, startingPrice: 154999, priceLabel: 'Demo Price (Indicative)' },
       keySpecs: { maxSpeed: 95, rangeKm: 160, motorPower: 'Sample', batteryCapacity: 'Sample', batteryType: 'NMC', chargingTime: 'Verify' },
-      images: [{ url: '/images/cat-bike.svg', alt: 'Demo Street EV Bike', type: 'main', sortOrder: 0 }],
+      images: [{ url: '', alt: 'Demo Street EV Bike', type: 'main', sortOrder: 0 }],
       featured: true,
       isNewArrival: true,
       isDemoData: true,
@@ -472,7 +472,7 @@ async function seed() {
       description: 'Edit specifications, load capacity, warranty, and pricing directly in the Admin CMS before publishing live.',
       pricing: { regularPrice: 289000, offerPrice: null, startingPrice: 289000, priceLabel: 'Demo Price (Indicative)' },
       keySpecs: { maxSpeed: 45, rangeKm: 120, batteryType: 'LFP', loadCapacity: 'Verify' },
-      images: [{ url: '/images/cat-three-wheeler.svg', alt: 'Demo E-Auto', type: 'main', sortOrder: 0 }],
+      images: [{ url: '', alt: 'Demo E-Auto', type: 'main', sortOrder: 0 }],
       featured: false,
       isDemoData: true,
       availability: 'in_stock',
@@ -491,7 +491,7 @@ async function seed() {
       description: 'Replace with verified battery chemistry, voltage, Ah ratings, and compatible scooter models.',
       pricing: { regularPrice: 32000, startingPrice: 32000, priceLabel: 'Indicative Starting' },
       keySpecs: { batteryType: 'LFP', chargingTime: 'Verify', warranty: 'Verify' },
-      images: [{ url: '/images/cat-battery.svg', alt: 'Modular LFP Battery Pack', type: 'main', sortOrder: 0 }],
+      images: [{ url: '', alt: 'Modular LFP Battery Pack', type: 'main', sortOrder: 0 }],
       featured: false,
       isDemoData: true,
       availability: 'in_stock',
@@ -510,7 +510,7 @@ async function seed() {
       description: 'Configure compatible connectors, output wattage, and installation guidance in Admin.',
       pricing: { regularPrice: 8500, startingPrice: 8500, priceLabel: 'Indicative Starting' },
       keySpecs: { chargingTime: 'Verify' },
-      images: [{ url: '/images/cat-charging.svg', alt: 'Smart Home EV Charger', type: 'main', sortOrder: 0 }],
+      images: [{ url: '', alt: 'Smart Home EV Charger', type: 'main', sortOrder: 0 }],
       featured: false,
       isDemoData: true,
       availability: 'in_stock',
@@ -533,9 +533,9 @@ async function seed() {
         eyebrow: 'BALAJI EV MOTORS · ELECTRIC MOBILITY',
         heading: 'Move Into A Smarter Tomorrow.',
         subtitle: 'Discover a smarter way to move with electric mobility designed for everyday life.',
-        desktopImage: { url: '/images/hero-scooter.svg', alt: 'Balaji EV Motors Flagship Electric Scooter' },
-        mobileImage: { url: '/images/scooter-silver.svg', alt: 'Balaji EV Scooter Mobile Hero' },
-        productImage: { url: '/images/hero-scooter.svg', alt: 'Electric Scooter' },
+        desktopImage: { url: '', alt: 'Balaji EV Motors Flagship Electric Scooter' },
+        mobileImage: { url: '', alt: 'Balaji EV Scooter Mobile Hero' },
+        productImage: { url: '', alt: 'Electric Scooter' },
         badges: [
           { label: 'Quiet Drive', value: 'Zero Emission', icon: 'leaf' },
           { label: 'Smart Access', value: 'Connected Tech', icon: 'shield' },
@@ -559,8 +559,8 @@ async function seed() {
         eyebrow: 'EXPERIENCE ELECTRIC IN PERSON',
         heading: 'Ride Silent. Ride Ahead.',
         subtitle: 'Visit our showroom for genuine product guidance, live comparisons, and a personalized test ride.',
-        desktopImage: { url: '/images/showroom.svg', alt: 'Balaji EV Motors Showroom' },
-        mobileImage: { url: '/images/showroom.svg', alt: 'Balaji EV Motors Showroom' },
+        desktopImage: { url: '', alt: 'Balaji EV Motors Showroom' },
+        mobileImage: { url: '', alt: 'Balaji EV Motors Showroom' },
         badges: [
           { label: 'Live Demo', value: 'Book Today', icon: 'calendar' },
           { label: 'Battery Help', value: 'Expert Advice', icon: 'battery' }
@@ -582,7 +582,7 @@ async function seed() {
         eyebrow: 'SHOWROOM CAMPAIGN',
         heading: 'Experience Electric Mobility Firsthand.',
         subtitle: 'Schedule a complimentary showroom test ride and speak with our EV advisors about range, charging, and service care.',
-        desktopImage: { url: '/images/showroom.svg', alt: 'Experience Balaji EV Motors' },
+        desktopImage: { url: '', alt: 'Experience Balaji EV Motors' },
         buttonOneText: 'Book Your Slot',
         buttonOneUrl: '/book-test-ride',
         buttonTwoText: 'Compare Models',
@@ -601,7 +601,7 @@ async function seed() {
       {
         group: 'technology',
         icon: 'battery',
-        image: { url: '/images/cat-battery.svg', alt: 'Battery Tech' },
+        image: { url: '', alt: 'Battery Tech' },
         heading: 'Advanced Battery Guidance',
         description: 'Clear comparisons across battery chemistries, capacity, and real-world charging care suited to your daily distance.',
         sortOrder: 1
@@ -609,7 +609,7 @@ async function seed() {
       {
         group: 'technology',
         icon: 'zap',
-        image: { url: '/images/cat-charging.svg', alt: 'Smart Charging' },
+        image: { url: '', alt: 'Smart Charging' },
         heading: 'Smart Home Charging',
         description: 'Convenient charging insights for home and workplace setups with safety cut-off and plug guidance.',
         sortOrder: 2
@@ -617,7 +617,7 @@ async function seed() {
       {
         group: 'technology',
         icon: 'gauge',
-        image: { url: '/images/cockpit.svg', alt: 'Digital Cockpit' },
+        image: { url: '', alt: 'Digital Cockpit' },
         heading: 'Efficient Electric Motors',
         description: 'Smooth instant torque, whisper-quiet rides, and responsive acceleration engineered for daily city traffic.',
         sortOrder: 3
@@ -694,7 +694,7 @@ async function seed() {
         heading: 'Ride the city. Elevate every day.',
         subtitle: 'Balaji EV Motors connects everyday riders with clean, quiet, and thoughtfully supported electric mobility.',
         description: 'From choosing the right scooter or three-wheeler to understanding home charging and ongoing servicing, our showroom team keeps your transition to electric transparent and stress-free.',
-        image: { url: '/images/showroom.svg', alt: 'Balaji EV Motors Showroom' },
+        image: { url: '', alt: 'Balaji EV Motors Showroom' },
         ctaText: 'About Balaji EV Motors',
         ctaUrl: '/about',
         theme: 'light',
@@ -802,7 +802,7 @@ async function seed() {
         eyebrow: 'BEFORE YOU RIDE',
         heading: 'Everything you need to know before booking.',
         subtitle: 'Straightforward answers on charging, test rides, warranties, and servicing.',
-        image: { url: '/images/scooter-pearl.svg', alt: 'Electric Scooter FAQ' },
+        image: { url: '', alt: 'Electric Scooter FAQ' },
         theme: 'light',
         displayOrder: 10,
         isEnabled: true
@@ -860,12 +860,12 @@ async function seed() {
   // 11. Gallery
   if ((await Gallery.countDocuments()) === 0) {
     await Gallery.insertMany([
-      { title: 'Balaji EV Showroom Facade', caption: 'Modern electric mobility experience center.', category: 'showroom', image: { url: '/images/showroom.svg', alt: 'Showroom Facade' }, sortOrder: 1 },
-      { title: 'Flagship Silver Display', caption: 'Sculptural studio showcase plinth.', category: 'vehicle_displays', image: { url: '/images/scooter-silver.svg', alt: 'Silver Scooter Display' }, sortOrder: 2 },
-      { title: 'Emerald Edition Spotlight', caption: 'Signature deep forest emerald finish.', category: 'vehicle_displays', image: { url: '/images/scooter-emerald.svg', alt: 'Emerald Scooter' }, sortOrder: 3 },
-      { title: 'Smart Charging Corner', caption: 'Home charging walkthrough and demo unit.', category: 'events', image: { url: '/images/cat-charging.svg', alt: 'Charging Demo' }, sortOrder: 4 },
-      { title: 'Digital Cockpit Close-up', caption: 'Clean rider telemetry and mode selection.', category: 'vehicle_displays', image: { url: '/images/cockpit.svg', alt: 'TFT Cockpit' }, sortOrder: 5 },
-      { title: 'Modular LFP Battery Zone', caption: 'Removable battery guidance area.', category: 'showroom', image: { url: '/images/cat-battery.svg', alt: 'Battery Zone' }, sortOrder: 6 }
+      { title: 'Balaji EV Showroom Facade', caption: 'Modern electric mobility experience center.', category: 'showroom', image: { url: '', alt: 'Showroom Facade' }, sortOrder: 1 },
+      { title: 'Flagship Silver Display', caption: 'Sculptural studio showcase plinth.', category: 'vehicle_displays', image: { url: '', alt: 'Silver Scooter Display' }, sortOrder: 2 },
+      { title: 'Emerald Edition Spotlight', caption: 'Signature deep forest emerald finish.', category: 'vehicle_displays', image: { url: '', alt: 'Emerald Scooter' }, sortOrder: 3 },
+      { title: 'Smart Charging Corner', caption: 'Home charging walkthrough and demo unit.', category: 'events', image: { url: '', alt: 'Charging Demo' }, sortOrder: 4 },
+      { title: 'Digital Cockpit Close-up', caption: 'Clean rider telemetry and mode selection.', category: 'vehicle_displays', image: { url: '', alt: 'TFT Cockpit' }, sortOrder: 5 },
+      { title: 'Modular LFP Battery Zone', caption: 'Removable battery guidance area.', category: 'showroom', image: { url: '', alt: 'Battery Zone' }, sortOrder: 6 }
     ]);
   }
 
@@ -893,7 +893,7 @@ async function seed() {
         category: bCat1._id,
         excerpt: 'A straightforward checklist covering daily distance, home charging access, seating comfort, and service support.',
         content: 'Switching to electric mobility begins with understanding your everyday travel habits.\n\n1. Measure your typical round-trip distance and add a comfort buffer so you charge stress-free.\n\n2. Check whether you have convenient socket access at home, parking, or workplace.\n\n3. Always book an in-person test ride to evaluate seating posture, handlebar comfort, brake feel, and storage space.\n\n4. Ask about dealership after-sales support, warranty documentation, and battery care guidelines.',
-        featuredImage: { url: '/images/scooter-emerald.svg', alt: 'Choosing an EV Scooter' },
+        featuredImage: { url: '', alt: 'Choosing an EV Scooter' },
         authorName: 'Balaji EV Editorial',
         readTime: '4 min read',
         tags: ['Buying Guide', 'Electric Scooters'],
@@ -906,7 +906,7 @@ async function seed() {
         category: bCat2._id,
         excerpt: 'Simple charging routines that help protect your battery pack and keep your EV ready every morning.',
         content: 'Modern electric scooters are designed to plug cleanly into everyday routines.\n\nUse only the manufacturer-recommended charger, ensure proper earthing at the socket, and park in a dry ventilated area while charging.\n\nAllow the battery pack to cool briefly after a long ride before plugging in, and avoid exposing chargers directly to heavy rain or standing water.',
-        featuredImage: { url: '/images/cat-charging.svg', alt: 'EV Home Charging' },
+        featuredImage: { url: '', alt: 'EV Home Charging' },
         authorName: 'Balaji EV Service Team',
         readTime: '3 min read',
         tags: ['Charging', 'Battery Care'],
@@ -919,7 +919,7 @@ async function seed() {
         category: bCat2._id,
         excerpt: 'Understanding fewer moving parts, brake checks, tyre pressure, and scheduled inspection visits.',
         content: 'With no engine oil, spark plugs, or exhaust systems to service, electric vehicle upkeep is noticeably cleaner.\n\nRegular checks still matter: keep tyres at recommended pressure to optimize range, inspect brake pads and cables periodically, and bring your vehicle in for scheduled electrical and diagnostic inspections.',
-        featuredImage: { url: '/images/cockpit.svg', alt: 'EV Maintenance' },
+        featuredImage: { url: '', alt: 'EV Maintenance' },
         authorName: 'Balaji EV Service Team',
         readTime: '4 min read',
         tags: ['Maintenance', 'Ownership'],
@@ -936,7 +936,7 @@ async function seed() {
       slug: 'about',
       eyebrow: 'OUR STORY',
       subtitle: 'Helping our community move toward cleaner, smarter, and more dependable everyday mobility.',
-      heroImage: { url: '/images/showroom.svg', alt: 'Balaji EV Motors Showroom' },
+      heroImage: { url: '', alt: 'Balaji EV Motors Showroom' },
       content: 'Balaji EV Motors is dedicated to making electric mobility approachable, transparent, and well-supported. Whether you are buying your first electric scooter, exploring commercial three-wheelers, or seeking battery guidance and servicing, our team focuses on honest advice over hype.\n\nEdit this page content directly from Admin > Website Pages anytime.',
       isSystemPage: true,
       status: 'published'
@@ -946,7 +946,7 @@ async function seed() {
       slug: 'service-support',
       eyebrow: 'AFTER-SALES CARE',
       subtitle: 'Dependable servicing, genuine accessories, and battery health support from our EV specialists.',
-      heroImage: { url: '/images/cat-charging.svg', alt: 'EV Service & Support' },
+      heroImage: { url: '', alt: 'EV Service & Support' },
       content: 'Our service center assists customers with periodic EV inspections, brake and tyre checks, accessory installation, software/electrical diagnostics, and battery care guidance.\n\nSubmit an enquiry or call our showroom desk to schedule a service visit.',
       isSystemPage: true,
       status: 'published'

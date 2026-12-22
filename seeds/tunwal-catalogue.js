@@ -17,6 +17,7 @@ const {
 } = require('../models');
 const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES } = require('./data/tunwal-catalogue');
 const IMAGES = require('./data/tunwal-images.json');
+const { buildProductSeo } = require('../utils/productSeo');
 
 const inr = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
 const spread = (vals) => {
@@ -170,14 +171,11 @@ async function run() {
         verifiedOn,
         notes: 'Specifications and ex-showroom prices as published by the manufacturer. Range figures are manufacturer claims.'
       },
-      pendingConfirmation: [...m.pendingConfirmation, LISTED_COLOURS],
-      seo: {
-        title: `Tunwal ${m.name} — price ${inr(priceFrom)}, ${range.label} km range | Balaji EV Motors`,
-        description: `${m.tagline} Tunwal ${m.name}: ${range.label} km claimed range, ${COMMON.topSpeedKmph} km/h, ${chemistries.join(' or ').toLowerCase()} battery, from ${inr(priceFrom)} ex-showroom. Test ride at Balaji EV Motors.`,
-        ogImage: imgs[0]?.url || ''
-      }
+      pendingConfirmation: [...m.pendingConfirmation, LISTED_COLOURS]
     };
     bySlug[m.slug] = await Product.findOneAndUpdate({ slug: m.slug }, doc, { upsert: true, new: true, setDefaultsOnInsert: true, runValidators: true });
+    // SEO is generated from the product data, the same way Admin saves do
+    await Product.updateOne({ _id: bySlug[m.slug]._id }, { $set: { seo: await buildProductSeo(bySlug[m.slug].toObject()) } });
     console.log(`  ✓ ${m.name.padEnd(16)} ${inr(priceFrom).padStart(10)}  ${range.label} km  ${imgs.length} images`);
   }
 

@@ -140,7 +140,9 @@ const productSchema = new mongoose.Schema(
       description: { type: String, default: '' },
       keywords: [{ type: String, trim: true }],
       canonicalUrl: { type: String, default: '' },
-      ogImage: { type: String, default: '' }
+      ogImage: { type: String, default: '' },
+      // set by utils/productSeo on every save — the fields above are generated, not typed
+      auto: { type: Boolean, default: true }
     }
   },
   { timestamps: true }

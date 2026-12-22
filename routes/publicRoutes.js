@@ -3,6 +3,7 @@ const rateLimit = require('express-rate-limit');
 const publicCtrl = require('../controllers/publicController');
 const { submitPublicEnquiry } = require('../controllers/enquiryController');
 const { submitPublicBooking } = require('../controllers/bookingController');
+const { submitDealerEnquiry } = require('../controllers/dealerEnquiryController');
 
 const router = express.Router();
 
@@ -37,5 +38,6 @@ router.post('/contact', formLimiter, (req, res, next) => {
   return submitPublicEnquiry(req, res, next);
 });
 router.post('/test-rides', formLimiter, submitPublicBooking);
+router.post('/dealer-enquiries', formLimiter, submitDealerEnquiry);
 
 module.exports = router;
