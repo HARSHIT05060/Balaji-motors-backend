@@ -2,7 +2,7 @@
 // Runs on every create and update; uses only facts already on the product (name, brand,
 // category, prices, range, speed, battery), so it never claims anything the page doesn't.
 const { Category, Brand } = require('../models');
-const { pricesShown } = require('../middleware/hidePrices');
+const { loadPricesShown } = require('../middleware/hidePrices');
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 const clip = (s, max) => {
@@ -48,8 +48,8 @@ async function buildProductSeo(p) {
   const battery = unique((p.configurations || []).map((c) => c.batteryType)).join(' or ') || (ks.batteryType || '').toLowerCase();
 
   // Title (the site adds " | Balaji EV Motors"): what people search for — model, price, specs.
-  // Prices are only mentioned while the website publishes them (SHOW_PRICES).
-  const withPrice = pricesShown();
+  // Prices are only mentioned while the website publishes them (Admin → Prices on website).
+  const withPrice = await loadPricesShown();
   const title = clip(withPrice ? `${full} Price, Range & Specs` : `${full} Range, Specs & Features`, 60);
 
   const facts = [

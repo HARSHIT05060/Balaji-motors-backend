@@ -1,11 +1,21 @@
 const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess, AppError } = require('../utils/apiResponse');
-const { WebsiteSetting, NavigationMenu, AdminUser, ActivityLog, Blog } = require('../models');
+const { WebsiteSetting, NavigationMenu, AdminUser, ActivityLog, Blog, Product } = require('../models');
+const { setPricesShown } = require('../middleware/hidePrices');
+const { buildProductSeo } = require('../utils/productSeo');
 const { logActivity } = require('../utils/activityLogger');
 const { slugify } = require('../utils/slugify');
 const { parsePagination, buildPaginationMeta, escapeRegex } = require('../utils/queryBuilder');
 
 // --- SETTINGS ---
+async function refreshAllProductSeo() {
+  const products = await Product.find({ 'seo.auto': { $ne: false } }).lean();
+  for (const p of products) {
+    const seo = await buildProductSeo(p);
+    await Product.updateOne({ _id: p._id }, { $set: { seo } });
+  }
+}
+
 const getSettings = asyncHandler(async (req, res) => {
   let settings = await WebsiteSetting.findOne({ key: 'global' });
   if (!settings) {
@@ -23,12 +33,17 @@ const updateSettings = asyncHandler(async (req, res) => {
       payload.smtpConfig.pass = existing.smtpConfig.pass;
     }
   }
+  const before = 'showPrices' in payload ? await WebsiteSetting.findOne({ key: 'global' }).select('showPrices').lean() : null;
   const settings = await WebsiteSetting.findOneAndUpdate(
     { key: 'global' },
     { $set: payload },
     { new: true, upsert: true, runValidators: true }
   );
-  await logActivity({ req, action: 'UPDATE', module: 'Settings', targetLabel: 'Website Settings' });
+  if (before && !!before.showPrices !== !!settings.showPrices) {
+    setPricesShown(settings.showPrices);
+    await refreshAllProductSeo(); // titles and descriptions mention the price only while it is shown
+  }
+  await logActivity({ req, action: 'UPDATE', module: 'Settings', targetLabel: before ? `Prices on website: ${settings.showPrices ? 'shown' : 'hidden'}` : 'Website Settings' });
   return sendSuccess(res, settings, 'Website settings updated successfully');
 });
 
