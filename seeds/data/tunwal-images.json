@@ -1,0 +1,581 @@
+{
+ "generated": "2026-12-21",
+ "source": "Tunwal E-Motors Ltd — https://www.tunwal.com (official product media, used as authorised dealer)",
+ "products": {
+  "mini-lithino": [
+   {
+    "url": "/assets/products/mini-lithino/mini-lithino-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Mini Lithino — three-quarter front view",
+    "width": 597,
+    "height": 720,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/cutouts/mini-lithino.webp"
+   },
+   {
+    "url": "/assets/products/mini-lithino/mini-lithino-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Mini Lithino — three-quarter front view",
+    "width": 1413,
+    "height": 1600,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/mini-lithino/g-1.webp"
+   },
+   {
+    "url": "/assets/products/mini-lithino/mini-lithino-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Mini Lithino — front view",
+    "width": 799,
+    "height": 1600,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/mini-lithino/g-2.webp"
+   }
+  ],
+  "alfa-lite": [
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Alfa Lite — three-quarter front view",
+    "width": 694,
+    "height": 880,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/hero/featured/alfa-lite.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Lite — three-quarter front view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-1.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-side.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Lite — side profile",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-6.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-three-quarter-side.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Lite — three-quarter side view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-7.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Lite — front view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-5.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-headlight.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Lite — LED headlight",
+    "width": 1379,
+    "height": 758,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-4.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-front-cowl.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Lite — front cowl and indicators",
+    "width": 1500,
+    "height": 722,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-3.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-handlebar.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Lite — handlebar, mirrors and console",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-8.webp"
+   },
+   {
+    "url": "/assets/products/alfa-lite/alfa-lite-tail-lamp.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Lite — tail lamp",
+    "width": 1500,
+    "height": 938,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-lite/g-2.webp"
+   }
+  ],
+  "alfa-pro": [
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Alfa Pro — three-quarter front view",
+    "width": 543,
+    "height": 720,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/cutouts/alfa-pro.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Pro — three-quarter front view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-1.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-side.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Pro — side profile",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-4.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-side-rack.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Pro — side profile with rear rack",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-7.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-three-quarter-alt.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Pro — three-quarter view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-8.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Pro — front view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-9.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-rear.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Alfa Pro — rear view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-3.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-headlight.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Pro — LED headlight",
+    "width": 1500,
+    "height": 1128,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-6.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-front-cowl.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Pro — front cowl and indicators",
+    "width": 1500,
+    "height": 710,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-5.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-handlebar.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Pro — handlebar, mirrors and console",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-10.webp"
+   },
+   {
+    "url": "/assets/products/alfa-pro/alfa-pro-tail-lamp.webp",
+    "kind": "detail",
+    "alt": "Tunwal Alfa Pro — tail lamp",
+    "width": 1500,
+    "height": 912,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/alfa-pro/g-2.webp"
+   }
+  ],
+  "lithino-pro": [
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Lithino Pro — three-quarter front view",
+    "width": 814,
+    "height": 880,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/hero/featured/lithino-pro.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Lithino Pro — three-quarter front view",
+    "width": 1500,
+    "height": 1500,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-1.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-side.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Lithino Pro — side profile",
+    "width": 1500,
+    "height": 1500,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-7.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-side-alt.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Lithino Pro — side profile",
+    "width": 1500,
+    "height": 1500,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-8.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Lithino Pro — front view",
+    "width": 1500,
+    "height": 1500,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-3.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-rear.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Lithino Pro — rear view",
+    "width": 1500,
+    "height": 1500,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-2.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-headlight.webp",
+    "kind": "detail",
+    "alt": "Tunwal Lithino Pro — LED headlight",
+    "width": 1259,
+    "height": 814,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-6.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-front-cowl.webp",
+    "kind": "detail",
+    "alt": "Tunwal Lithino Pro — front cowl and indicators",
+    "width": 1295,
+    "height": 738,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-5.webp"
+   },
+   {
+    "url": "/assets/products/lithino-pro/lithino-pro-tail-lamp.webp",
+    "kind": "detail",
+    "alt": "Tunwal Lithino Pro — tail lamp",
+    "width": 1324,
+    "height": 790,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/lithino-pro/g-4.webp"
+   }
+  ],
+  "storm-xl": [
+   {
+    "url": "/assets/products/storm-xl/storm-xl-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Storm XL — three-quarter front view",
+    "width": 658,
+    "height": 879,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/hero/featured/storm-xl.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm XL — three-quarter front view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-1.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-side.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm XL — side profile",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-6.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-side-alt.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm XL — side profile",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-7.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-three-quarter-alt.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm XL — three-quarter view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-2.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm XL — front view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-5.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-rear.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm XL — rear view",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-4.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-handlebar.webp",
+    "kind": "detail",
+    "alt": "Tunwal Storm XL — handlebar, mirrors and console",
+    "width": 1500,
+    "height": 1000,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-3.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-headlight.webp",
+    "kind": "detail",
+    "alt": "Tunwal Storm XL — front cowl and headlight",
+    "width": 1500,
+    "height": 616,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-9.webp"
+   },
+   {
+    "url": "/assets/products/storm-xl/storm-xl-tail-lamp.webp",
+    "kind": "detail",
+    "alt": "Tunwal Storm XL — tail lamp",
+    "width": 1500,
+    "height": 1004,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-xl/g-8.webp"
+   }
+  ],
+  "roma-n": [
+   {
+    "url": "/assets/products/roma-n/roma-n-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Roma N — three-quarter front view",
+    "width": 750,
+    "height": 880,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/hero/featured/roma-n.webp"
+   },
+   {
+    "url": "/assets/products/roma-n/roma-n-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Roma N — three-quarter front view",
+    "width": 1200,
+    "height": 1600,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/roma-n/g-1.webp"
+   },
+   {
+    "url": "/assets/products/roma-n/roma-n-three-quarter-white.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Roma N — three-quarter view",
+    "width": 1080,
+    "height": 1350,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/roma-n/g-2.webp"
+   },
+   {
+    "url": "/assets/products/roma-n/roma-n-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Roma N — front view",
+    "width": 1080,
+    "height": 1350,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/roma-n/g-5.webp"
+   },
+   {
+    "url": "/assets/products/roma-n/roma-n-headlight.webp",
+    "kind": "detail",
+    "alt": "Tunwal Roma N — headlight",
+    "width": 808,
+    "height": 594,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/roma-n/g-4.webp"
+   },
+   {
+    "url": "/assets/products/roma-n/roma-n-tail-lamp.webp",
+    "kind": "detail",
+    "alt": "Tunwal Roma N — tail lamp",
+    "width": 865,
+    "height": 642,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/roma-n/g-3.webp"
+   }
+  ],
+  "storm-advance-1": [
+   {
+    "url": "/assets/products/storm-advance-1/storm-advance-1-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Storm Advance 1 — three-quarter front view",
+    "width": 667,
+    "height": 645,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/cutouts/storm-advance-1.webp"
+   },
+   {
+    "url": "/assets/products/storm-advance-1/storm-advance-1-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm Advance 1 — three-quarter front view",
+    "width": 1080,
+    "height": 1080,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-advance-1/g-1.webp"
+   }
+  ],
+  "storm-advance-2": [
+   {
+    "url": "/assets/products/storm-advance-2/storm-advance-2-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal Storm Advance 2 — three-quarter front view",
+    "width": 641,
+    "height": 603,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/cutouts/storm-advance-2.webp"
+   },
+   {
+    "url": "/assets/products/storm-advance-2/storm-advance-2-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal Storm Advance 2 — three-quarter front view",
+    "width": 1080,
+    "height": 1080,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/storm-advance-2/g-1.webp"
+   }
+  ],
+  "e-boat": [
+   {
+    "url": "/assets/products/e-boat/e-boat-studio.webp",
+    "kind": "studio",
+    "alt": "Tunwal E-Boat — three-quarter front view",
+    "width": 650,
+    "height": 655,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/cutouts/e-boat.webp"
+   },
+   {
+    "url": "/assets/products/e-boat/e-boat-three-quarter-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal E-Boat — three-quarter front view",
+    "width": 1080,
+    "height": 1350,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/e-boat/g-1.webp"
+   },
+   {
+    "url": "/assets/products/e-boat/e-boat-front.webp",
+    "kind": "gallery",
+    "alt": "Tunwal E-Boat — front view",
+    "width": 1080,
+    "height": 1350,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/e-boat/g-2.webp"
+   },
+   {
+    "url": "/assets/products/e-boat/e-boat-headlight.webp",
+    "kind": "detail",
+    "alt": "Tunwal E-Boat — LED headlamp",
+    "width": 1248,
+    "height": 596,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/e-boat/g-4.webp"
+   },
+   {
+    "url": "/assets/products/e-boat/e-boat-tail-lamp.webp",
+    "kind": "detail",
+    "alt": "Tunwal E-Boat — tail lamp",
+    "width": 1204,
+    "height": 578,
+    "alpha": true,
+    "source": "https://www.tunwal.com/images/products/e-boat/g-3.webp"
+   }
+  ]
+ },
+ "lifestyle": [
+  {
+   "url": "/assets/lifestyle/tunwal-riders-country-road.webp",
+   "width": 1600,
+   "height": 1066,
+   "source": "https://www.tunwal.com/images/real/life-friends-road.webp"
+  },
+  {
+   "url": "/assets/lifestyle/tunwal-riders-monsoon.webp",
+   "width": 1600,
+   "height": 1074,
+   "source": "https://www.tunwal.com/images/real/life-squad-rain.webp"
+  },
+  {
+   "url": "/assets/lifestyle/tunwal-rider-rain.webp",
+   "width": 1600,
+   "height": 1066,
+   "source": "https://www.tunwal.com/images/real/life-rain-storm.webp"
+  },
+  {
+   "url": "/assets/lifestyle/tunwal-rider-home.webp",
+   "width": 1600,
+   "height": 1066,
+   "source": "https://www.tunwal.com/images/real/life-home-getaway.webp"
+  },
+  {
+   "url": "/assets/lifestyle/tunwal-rider-forest-road.webp",
+   "width": 1600,
+   "height": 1067,
+   "source": "https://www.tunwal.com/images/lifestyle/jungle-road-ride.webp"
+  },
+  {
+   "url": "/assets/lifestyle/tunwal-riders-beach.webp",
+   "width": 1600,
+   "height": 1067,
+   "source": "https://www.tunwal.com/images/lifestyle/in-water-dual-back.webp"
+  },
+  {
+   "url": "/assets/lifestyle/tunwal-rider-highway.webp",
+   "width": 1366,
+   "height": 768,
+   "source": "https://www.tunwal.com/images/hero/hero-ride.jpg"
+  }
+ ]
+}
