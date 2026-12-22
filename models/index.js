@@ -1,0 +1,22 @@
+module.exports = {
+  AdminUser: require('./AdminUser'),
+  Product: require('./Product'),
+  ProductVariant: require('./ProductVariant'),
+  Category: require('./Category'),
+  Brand: require('./Brand'),
+  Banner: require('./Banner'),
+  HomepageSection: require('./HomepageSection'),
+  Feature: require('./Feature'),
+  Testimonial: require('./Testimonial'),
+  Gallery: require('./Gallery'),
+  FAQ: require('./FAQ'),
+  Enquiry: require('./Enquiry'),
+  TestRideBooking: require('./TestRideBooking'),
+  Blog: require('./Blog'),
+  BlogCategory: require('./BlogCategory'),
+  WebsitePage: require('./WebsitePage'),
+  NavigationMenu: require('./NavigationMenu'),
+  WebsiteSetting: require('./WebsiteSetting'),
+  Media: require('./Media'),
+  ActivityLog: require('./ActivityLog')
+};

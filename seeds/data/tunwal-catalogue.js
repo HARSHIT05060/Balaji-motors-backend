@@ -1,0 +1,313 @@
+/**
+ * Tunwal E-Motors catalogue as sold by Balaji EV Motors (authorised dealer).
+ *
+ * SINGLE SOURCE for the vehicle range. Every figure below was read from the
+ * manufacturer's own product pages on the date in VERIFIED_ON; nothing is
+ * estimated. Where Tunwal's pages disagree with each other, or a figure looks
+ * like a site-wide default rather than a model fact, it is NOT published: it is
+ * listed in `pendingConfirmation` for the business to confirm, and shows in
+ * Admin → Products.
+ *
+ * Apply with: node seeds/tunwal-catalogue.js   (safe to re-run; upserts by slug)
+ * After that, the database (and Admin) is the place to edit products.
+ */
+
+const VERIFIED_ON = '2026-12-21';
+const SITE = 'https://www.tunwal.com';
+
+// Common to every model on Tunwal's product pages.
+const COMMON = {
+  motorType: 'BLDC hub motor',
+  topSpeedKmph: 25,
+  warranty: '1-year comprehensive manufacturer warranty',
+  licence: 'Not required: low-speed EV (max 25 km/h), no driving licence or registration'
+};
+
+// Present on every product record with the same values. They don't match the
+// photographed colours (e.g. Lithino Pro is shown in blue, E-Boat in yellow), so
+// they are held back until confirmed.
+const LISTED_COLOURS = 'Tunwal lists Tunwal Red, Midnight Black, Silver and Pearl White for every model; these do not match the photographed colours — confirm the colours you can supply.';
+const weightNote = (kg) => `Tunwal lists ${kg} kg as weight for this model (the same figure appears across the range) — confirm kerb weight before publishing.`;
+const NO_BROCHURE = 'Brochure: the brochure link on Tunwal\'s product page returns "not found" — upload the current PDF in Admin when Tunwal supplies it.';
+
+const MODELS = [
+  {
+    slug: 'mini-lithino',
+    name: 'Mini Lithino',
+    category: 'electric-scooters',
+    featured: false,
+    sortOrder: 6,
+    tagline: 'Small but mighty.',
+    description:
+      'A compact, light scooter for short city trips and busy streets. It is offered with 10-inch or 12-inch alloy wheels, the larger option adding a front disc brake.',
+    segment: 'Non-RTO low-speed electric scooter',
+    operatingVoltage: '60V',
+    batteryOptions: 'Lead-acid',
+    batteryCapacity: '32 Ah',
+    brakes: 'Front drum (10″) or disc (12″) · rear drum',
+    tyres: '10″ or 12″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: false,
+    features: ['Remote lock key', 'Tubeless tyres with auto cut-off', 'Anti-theft alarm', 'IP65 water resistance'],
+    configurations: [
+      { name: '10-inch wheels', batteryType: 'Lead-acid', batteryCapacity: '32 Ah', rangeKm: '50–55', chargingTime: '7–8 h', exShowroomPrice: 45990 },
+      { name: '12-inch wheels', batteryType: 'Lead-acid', batteryCapacity: '32 Ah', rangeKm: '50–55', chargingTime: '7–8 h', exShowroomPrice: 55990 }
+    ],
+    pendingConfirmation: [
+      'Battery: Tunwal\'s catalogue card says "Lithium-ion & Lead-Acid" but the model page lists lead-acid only — published as lead-acid; confirm if a lithium-ion option is sold.',
+      weightNote(180)
+    ],
+    videos: []
+  },
+  {
+    slug: 'alfa-lite',
+    name: 'Alfa Lite',
+    category: 'electric-scooters',
+    featured: true,
+    sortOrder: 4,
+    tagline: 'Incredible value for short commutes.',
+    description:
+      'A simple, efficient everyday scooter with 12-inch alloy wheels and a front disc brake, made for short daily trips at a low running cost.',
+    segment: 'Non-RTO low-speed electric scooter',
+    operatingVoltage: '60V',
+    batteryOptions: 'Lead-acid',
+    batteryCapacity: '32 Ah',
+    brakes: 'Front disc · rear drum',
+    tyres: '12″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: false,
+    features: ['Remote lock key', 'Tubeless tyres with auto cut-off', 'Anti-theft alarm', 'IP65 water resistance'],
+    configurations: [
+      { name: 'Lead-acid 32 Ah', batteryType: 'Lead-acid', batteryCapacity: '32 Ah', rangeKm: '60–70', chargingTime: '7–8 h', exShowroomPrice: 51990 }
+    ],
+    pendingConfirmation: [weightNote(180), NO_BROCHURE],
+    videos: []
+  },
+  {
+    slug: 'alfa-pro',
+    name: 'Alfa Pro',
+    category: 'electric-scooters',
+    featured: false,
+    sortOrder: 3,
+    tagline: 'Long range, everyday comfort.',
+    description:
+      'A comfortable daily commuter with a larger 43 Ah battery, USB charging and a remote lock key, offered with 10-inch or 12-inch alloy wheels.',
+    segment: 'Non-RTO low-speed electric scooter',
+    operatingVoltage: '60V',
+    batteryOptions: 'Lead-acid or lithium-ion',
+    batteryCapacity: '43 Ah (lead-acid)',
+    brakes: 'Front drum (10″) or disc (12″) · rear drum',
+    tyres: '10″ or 12″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: false,
+    features: ['USB charging port', 'Remote lock key', 'Tubeless tyres with auto cut-off', 'IP65 water resistance'],
+    configurations: [
+      { name: '10-inch wheels', batteryType: 'Lead-acid', batteryCapacity: '43 Ah', rangeKm: '60–70', chargingTime: '7–8 h', exShowroomPrice: 62990 },
+      { name: '12-inch wheels', batteryType: 'Lead-acid', batteryCapacity: '43 Ah', rangeKm: '60–70', chargingTime: '7–8 h', exShowroomPrice: 65990 }
+    ],
+    pendingConfirmation: [
+      'Lithium-ion: Tunwal\'s description says "up to 100 km on a single lithium-ion charge", but only lead-acid builds are priced — the 100 km claim is not published; confirm lithium-ion availability and price.',
+      weightNote(180),
+      NO_BROCHURE
+    ],
+    videos: [{ title: 'Tunwal Alfa Pro', url: 'https://www.youtube.com/watch?v=7m_Dud0zx5Q' }]
+  },
+  {
+    slug: 'lithino-pro',
+    name: 'Lithino Pro',
+    category: 'electric-scooters',
+    featured: true,
+    sortOrder: 1,
+    tagline: 'Lightweight, efficient, city-ready.',
+    description:
+      'A minimalist 12-inch city scooter. Choose the lead-acid build, or the 30 Ah lithium-ion build for up to 100 km of claimed range and 4–5 hour charging.',
+    segment: 'Non-RTO low-speed electric scooter',
+    operatingVoltage: '60V',
+    batteryOptions: 'Lead-acid or lithium-ion',
+    batteryCapacity: '43 Ah lead-acid · 30 Ah lithium-ion',
+    brakes: 'Front disc · rear drum',
+    tyres: '12″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: false,
+    features: ['USB charging port', 'Remote lock key', 'Tubeless tyres with auto cut-off', 'IP65 water resistance'],
+    configurations: [
+      { name: 'Lead-acid 43 Ah', batteryType: 'Lead-acid', batteryCapacity: '43 Ah', rangeKm: '60–70', chargingTime: '7–8 h', exShowroomPrice: 70990 },
+      { name: 'Lithium-ion 30 Ah', batteryType: 'Lithium-ion', batteryCapacity: '30 Ah', rangeKm: '90–100', chargingTime: '4–5 h', exShowroomPrice: 70990 }
+    ],
+    pendingConfirmation: [
+      'Price: Tunwal lists the same ₹70,990 for the lead-acid and lithium-ion builds — confirm the lithium-ion price.',
+      weightNote(180),
+      NO_BROCHURE
+    ],
+    videos: [
+      { title: 'Tunwal Lithino Pro', url: 'https://www.youtube.com/watch?v=FakWkTEMZ6M' },
+      { title: 'Tunwal Lithino Pro and Storm XL', url: 'https://www.youtube.com/watch?v=1l_Wz5j2-v8' }
+    ]
+  },
+  {
+    slug: 'storm-xl',
+    name: 'Storm XL',
+    category: 'electric-scooters',
+    featured: true,
+    sortOrder: 2,
+    tagline: 'Robust build, dependable range.',
+    description:
+      'A sturdier, full-size scooter on a 72V system with 12-inch alloy wheels, a front disc brake and USB charging — built for comfort on daily runs.',
+    segment: 'Non-RTO low-speed electric scooter',
+    operatingVoltage: '72V',
+    batteryOptions: 'Lead-acid',
+    batteryCapacity: '35 Ah',
+    brakes: 'Front disc · rear drum',
+    tyres: '12″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: false,
+    features: ['USB charging port', 'Tubeless tyres with auto cut-off', 'Anti-theft alarm', 'IP65 water resistance'],
+    configurations: [
+      { name: 'Lead-acid 35 Ah', batteryType: 'Lead-acid', batteryCapacity: '35 Ah', rangeKm: '60–70', chargingTime: '7–8 h', exShowroomPrice: 73990 }
+    ],
+    pendingConfirmation: [
+      'Battery: Tunwal lists lead-acid capacities of 32 / 35 Ah but prices only the 35 Ah build — confirm whether 32 Ah is sold.',
+      weightNote(200),
+      NO_BROCHURE
+    ],
+    videos: [{ title: 'Tunwal Lithino Pro and Storm XL', url: 'https://www.youtube.com/watch?v=1l_Wz5j2-v8' }]
+  },
+  {
+    slug: 'roma-n',
+    name: 'Roma N',
+    category: 'electric-scooters',
+    featured: true,
+    sortOrder: 5,
+    tagline: 'Premium styling, dependable range.',
+    description:
+      'Retro-inspired styling on a 72V lead-acid drivetrain, with 12-inch alloy wheels, a front disc brake, USB charging and a remote lock key.',
+    segment: 'Non-RTO low-speed electric scooter',
+    operatingVoltage: '72V',
+    batteryOptions: 'Lead-acid',
+    batteryCapacity: '35 Ah',
+    brakes: 'Front disc · rear drum',
+    tyres: '12″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: false,
+    features: ['USB charging port', 'Remote lock key', 'Tubeless tyres with auto cut-off', 'IP65 water resistance'],
+    configurations: [
+      { name: 'Lead-acid 35 Ah', batteryType: 'Lead-acid', batteryCapacity: '35 Ah', rangeKm: '60–70', chargingTime: '7–8 h', exShowroomPrice: 76990 }
+    ],
+    pendingConfirmation: [weightNote(180)],
+    videos: []
+  },
+  {
+    slug: 'storm-advance-1',
+    name: 'Storm Advance 1',
+    category: 'electric-three-wheelers',
+    featured: false,
+    sortOrder: 7,
+    tagline: 'Independence and mobility, reimagined.',
+    description:
+      'A stable single-seat electric three-wheeler with easy, low-step boarding and a reverse gear — independent everyday mobility for senior and differently-abled riders.',
+    segment: 'Non-RTO low-speed electric three-wheeler',
+    operatingVoltage: '60V',
+    batteryOptions: 'Lead-acid or lithium-ion',
+    batteryCapacity: '35 Ah lead-acid · 30 Ah lithium-ion',
+    brakes: 'Front disc · rear drum',
+    tyres: '10″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: true,
+    features: ['Reverse gear', 'USB charging port', 'Remote lock key', 'IP65 water resistance'],
+    configurations: [
+      { name: 'Lead-acid 35 Ah', batteryType: 'Lead-acid', batteryCapacity: '35 Ah', rangeKm: '50–60', chargingTime: '7–8 h', exShowroomPrice: 112000 },
+      { name: 'Lithium-ion 30 Ah', batteryType: 'Lithium-ion', batteryCapacity: '30 Ah', rangeKm: '50–60', chargingTime: '4–5 h', exShowroomPrice: 112000 }
+    ],
+    pendingConfirmation: [
+      'Price: the same ₹1,12,000 is listed for both battery builds — confirm.',
+      'Range: tunwal.com lists 50–60 km; Tunwal\'s E-ATV site lists 55–60 km for Storm Advance — 50–60 km published.',
+      weightNote(200),
+      NO_BROCHURE
+    ],
+    videos: []
+  },
+  {
+    slug: 'storm-advance-2',
+    name: 'Storm Advance 2',
+    category: 'electric-three-wheelers',
+    featured: false,
+    sortOrder: 8,
+    tagline: 'Travel together — the two-up three-wheeler.',
+    description:
+      'The two-seat Storm Advance: a stable electric three-wheeler with a reverse gear and easy boarding, made for travelling with a companion.',
+    segment: 'Non-RTO low-speed electric three-wheeler',
+    operatingVoltage: '60V',
+    batteryOptions: 'Lead-acid or lithium-ion',
+    batteryCapacity: '35 Ah lead-acid · 30 Ah lithium-ion',
+    brakes: 'Front disc · rear drum',
+    tyres: '10″ tubeless, alloy wheels',
+    loadCapacity: '150 kg',
+    reverseGear: true,
+    features: ['Reverse gear', 'Two-seat layout', 'USB charging port', 'Remote lock key', 'IP65 water resistance'],
+    configurations: [
+      { name: 'Lead-acid 35 Ah', batteryType: 'Lead-acid', batteryCapacity: '35 Ah', rangeKm: '50–60', chargingTime: '7–8 h', exShowroomPrice: 146100 },
+      { name: 'Lithium-ion 30 Ah', batteryType: 'Lithium-ion', batteryCapacity: '30 Ah', rangeKm: '50–60', chargingTime: '4–5 h', exShowroomPrice: 146100 }
+    ],
+    pendingConfirmation: [
+      'Price: the same ₹1,46,100 is listed for both battery builds — confirm.',
+      'Range: tunwal.com lists 50–60 km; Tunwal\'s E-ATV site lists 55–60 km for Storm Advance — 50–60 km published.',
+      weightNote(200)
+    ],
+    videos: []
+  },
+  {
+    slug: 'e-boat',
+    name: 'E-Boat',
+    category: 'commercial-vehicles',
+    featured: false,
+    sortOrder: 9,
+    tagline: 'Innovative, practical, sustainable.',
+    description:
+      'A utility scooter built to carry: a higher 150–200 kg load rating, carrier racks and double-axle stability on a 72V system, with lead-acid or lithium-ion batteries.',
+    segment: 'Non-RTO low-speed electric two-wheeler (utility)',
+    operatingVoltage: '72V',
+    batteryOptions: 'Lead-acid or lithium-ion',
+    batteryCapacity: '43 Ah lead-acid · 30 Ah lithium-ion',
+    brakes: 'Front drum · rear drum',
+    tyres: '10″ tubeless, alloy wheels',
+    loadCapacity: '150–200 kg',
+    reverseGear: false,
+    features: ['Higher 150–200 kg load rating', 'Double-axle stability', 'Tubeless tyres with auto cut-off', 'IP65 water resistance'],
+    configurations: [
+      { name: 'Lead-acid 43 Ah', batteryType: 'Lead-acid', batteryCapacity: '43 Ah', rangeKm: '70–75', chargingTime: '7–8 h', exShowroomPrice: 68500 },
+      { name: 'Lithium-ion 30 Ah', batteryType: 'Lithium-ion', batteryCapacity: '30 Ah', rangeKm: '90–100', chargingTime: '4–5 h', exShowroomPrice: 92400 }
+    ],
+    pendingConfirmation: [
+      'Category: Tunwal\'s model record classes the E-Boat as a low-speed scooter, while its catalogue page lists it under "Commercial — built for business". Shown under Commercial Vehicles.',
+      weightNote(180),
+      NO_BROCHURE
+    ],
+    videos: []
+  }
+];
+
+const CATEGORIES = [
+  {
+    slug: 'electric-scooters',
+    name: 'Electric Scooters',
+    description: 'Low-speed Tunwal scooters for everyday commuting — no driving licence or registration needed.',
+    image: '/assets/products/lithino-pro/lithino-pro-studio.webp',
+    displayOrder: 1
+  },
+  {
+    slug: 'electric-three-wheelers',
+    name: 'Three-Wheelers',
+    description: 'Stable, easy-to-board Tunwal three-wheelers with a reverse gear, for independent everyday mobility.',
+    image: '/assets/products/storm-advance-1/storm-advance-1-studio.webp',
+    displayOrder: 2
+  },
+  {
+    slug: 'commercial-vehicles',
+    name: 'Commercial Vehicles',
+    description: 'Load-carrying electric utility vehicles for deliveries and small business — low running cost, no fuel.',
+    image: '/assets/products/e-boat/e-boat-studio.webp',
+    displayOrder: 3
+  }
+];
+
+module.exports = { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES };
