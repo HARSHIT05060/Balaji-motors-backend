@@ -378,6 +378,8 @@ async function run() {
     // Placeholder contact details from the first build send customers nowhere: cleared
     // until the business supplies its own (the site hides empty ones).
     for (const k of PLACEHOLDER_CONTACT_KEYS) if (isPlaceholderContact(k, settings[k])) settings[k] = '';
+    if (!settings.contactPhone) settings.contactPhone = SHOWROOM.phone;
+    if (!settings.alternatePhone) settings.alternatePhone = SHOWROOM.alternatePhone;
     // placeholder social links (bare domains) are cleared until real profiles are given
     const social = settings.social?.toObject?.() || settings.social || {};
     for (const [k, v] of Object.entries(social)) if (/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(String(v || ''))) social[k] = '';
