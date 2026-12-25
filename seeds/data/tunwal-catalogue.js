@@ -317,14 +317,17 @@ const COLOURS = {
 
 // Showroom: the client's Google Maps pin (shared 24 Dec 2026, listed as "Gopal Enterprise").
 // The area and PIN code are read from that pin (Udhna, Surat 394221). The exact street
-// address, phone, WhatsApp, email and opening hours still need confirming by the business.
+// address, WhatsApp, email and opening hours still need confirming by the business.
 const SHOWROOM = {
   address: 'Udhna, Surat, Gujarat 394221',
   city: 'Surat',
   region: 'South Gujarat',
   lat: 21.14731788635254,
   lng: 72.8340072631836,
-  mapsUrl: 'https://www.google.com/maps/search/Gopal%20Enterprise/@21.14731788635254,72.8340072631836,17z?hl=en'
+  mapsUrl: 'https://www.google.com/maps/search/Gopal%20Enterprise/@21.14731788635254,72.8340072631836,17z?hl=en',
+  // showroom mobile numbers given by the client (25 Dec 2026)
+  phone: '+91 99786 55591',
+  alternatePhone: '+91 63513 64217'
 };
 
 // How Balaji describes itself (client, 24 Dec 2026: "Official distributor of Tunwal

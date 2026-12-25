@@ -12,9 +12,11 @@ const websiteSettingSchema = new mongoose.Schema(
     favicon: {
       url: { type: String, default: '' }
     },
-    contactEmail: { type: String, default: 'info@balajievmotors.example' },
-    contactPhone: { type: String, default: '+91 98765 43210' },
-    whatsappNumber: { type: String, default: '919876543210' },
+    // Empty until the business gives real details; the site hides empty ones.
+    contactEmail: { type: String, default: '' },
+    contactPhone: { type: String, default: '' },
+    alternatePhone: { type: String, default: '' },
+    whatsappNumber: { type: String, default: '' },
     address: { type: String, default: 'Showroom address to be configured in Website Settings' },
     city: { type: String, default: '' },
     googleMapsEmbedUrl: { type: String, default: '' },
