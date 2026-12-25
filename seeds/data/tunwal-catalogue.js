@@ -1,5 +1,5 @@
 /**
- * Tunwal E-Motors catalogue as sold by Balaji EV Motors (authorised distributor of Tunwal E-Motors Limited).
+ * Tunwal E-Motors catalogue as sold by Balaji EV Motors (official distributor of Tunwal E-Motors Limited for South Gujarat).
  *
  * SINGLE SOURCE for the vehicle range. Every figure below was read from the
  * manufacturer's own product pages on the date in VERIFIED_ON; nothing is
@@ -254,36 +254,10 @@ const MODELS = [
       weightNote(200)
     ],
     videos: []
-  },
-  {
-    slug: 'e-boat',
-    name: 'E-Boat',
-    category: 'commercial-vehicles',
-    featured: false,
-    sortOrder: 9,
-    tagline: 'Innovative, practical, sustainable.',
-    description:
-      'A utility scooter built to carry: a higher 150–200 kg load rating, carrier racks and double-axle stability on a 72V system with a lead-acid battery.',
-    segment: 'Non-RTO low-speed electric two-wheeler (utility)',
-    operatingVoltage: '72V',
-    batteryOptions: 'Lead-acid or lithium-ion',
-    batteryCapacity: '43 Ah lead-acid · 30 Ah lithium-ion',
-    brakes: 'Front drum · rear drum',
-    tyres: '10″ tubeless, alloy wheels',
-    loadCapacity: '150–200 kg',
-    reverseGear: false,
-    features: ['Higher 150–200 kg load rating', 'Double-axle stability', 'Tubeless tyres with auto cut-off', 'IP65 water resistance'],
-    configurations: [
-      { name: 'Lead-acid 43 Ah', batteryType: 'Lead-acid', batteryCapacity: '43 Ah', rangeKm: '70–75', chargingTime: '7–8 h', exShowroomPrice: 68500 },
-      { name: 'Lithium-ion 30 Ah', batteryType: 'Lithium-ion', batteryCapacity: '30 Ah', rangeKm: '90–100', chargingTime: '4–5 h', exShowroomPrice: 92400 }
-    ],
-    pendingConfirmation: [
-      'Category: Tunwal\'s model record classes the E-Boat as a low-speed scooter, while its catalogue page lists it under "Commercial — built for business". Shown under Commercial Vehicles.',
-      weightNote(180),
-      NO_BROCHURE
-    ],
-    videos: []
   }
+  // E-Boat (utility / commercial) was removed from the website at the client's request
+  // (24 Dec 2026, "remove the Commercial Vehicles"). Its photos stay in
+  // frontend/public/assets/products/e-boat/; the seed archives the product record.
 ];
 
 const CATEGORIES = [
@@ -300,14 +274,8 @@ const CATEGORIES = [
     description: 'Stable, easy-to-board Tunwal three-wheelers with a reverse gear, for independent everyday mobility.',
     image: '/assets/products/storm-advance-1/storm-advance-1-studio.webp',
     displayOrder: 2
-  },
-  {
-    slug: 'commercial-vehicles',
-    name: 'Commercial Vehicles',
-    description: 'Load-carrying electric utility vehicles for deliveries and small business — low running cost, no fuel.',
-    image: '/assets/products/e-boat/e-boat-studio.webp',
-    displayOrder: 3
   }
+  // 'commercial-vehicles' removed (client, 24 Dec 2026); the seed switches it off.
 ];
 
 // Battery chemistries Balaji EV Motors sells. Tunwal also lists lithium-ion builds for some
@@ -315,12 +283,52 @@ const CATEGORIES = [
 // published. Add 'Lithium-ion' here and re-run the seed to publish them again.
 const SOLD_BATTERY_TYPES = ['Lead-acid'];
 
-// Showroom (from the business's Justdial listing; PIN code checked for Bhagirath Residency).
-// Phone, WhatsApp, email and opening hours still need confirming by the business.
-const SHOWROOM = {
-  address: 'Opposite Bhagirath Residency, Pandesara, Surat, Gujarat 394221',
-  city: 'Surat',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Balaji%20EV%20Motors%2C%20Opposite%20Bhagirath%20Residency%2C%20Pandesara%2C%20Surat'
+// Colour options shown as a picker on the product page (ProductVariant records). Only
+// colours with a real photograph of that model in that colour are listed:
+//  - Alfa Pro: red and blue (BikeDekho/ZigWheels colour pages list Red and Blue; the blue
+//    photo is Tunwal's press image from BikeDekho, cut out; a blue Alfa Pro is also in the
+//    showroom photos of 24 Dec 2026). Red uses the product's own photos.
+//  - Roma N: maroon and white (both colours appear in Tunwal's own Roma N gallery).
+// Other models are photographed in one colour only, so they get no picker until the
+// business supplies photos of the other colours (Admin → Variants).
+const COLOURS = {
+  'alfa-pro': [
+    { name: 'Red', hex: '#6A1418', images: [] },
+    { name: 'Blue', hex: '#1E3A78', images: [{ url: '/assets/products/alfa-pro/alfa-pro-blue-three-quarter.webp', alt: 'Tunwal Alfa Pro in blue, three-quarter view' }] }
+  ],
+  'roma-n': [
+    {
+      name: 'Maroon', hex: '#7A1F2B',
+      images: [
+        { url: '/assets/products/roma-n/roma-n-studio.webp', alt: 'Tunwal Roma N in maroon' },
+        { url: '/assets/products/roma-n/roma-n-three-quarter-front.webp', alt: 'Tunwal Roma N in maroon, three-quarter front view' }
+      ]
+    },
+    {
+      name: 'White', hex: '#F4F4F0',
+      images: [
+        { url: '/assets/products/roma-n/roma-n-three-quarter-white.webp', alt: 'Tunwal Roma N in white, three-quarter view' },
+        { url: '/assets/products/roma-n/roma-n-front.webp', alt: 'Tunwal Roma N in white, front view' },
+        { url: '/assets/products/roma-n/roma-n-headlight.webp', alt: 'Tunwal Roma N in white, headlight' }
+      ]
+    }
+  ]
 };
 
-module.exports = { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM };
+// Showroom: the client's Google Maps pin (shared 24 Dec 2026, listed as "Gopal Enterprise").
+// The area and PIN code are read from that pin (Udhna, Surat 394221). The exact street
+// address, phone, WhatsApp, email and opening hours still need confirming by the business.
+const SHOWROOM = {
+  address: 'Udhna, Surat, Gujarat 394221',
+  city: 'Surat',
+  region: 'South Gujarat',
+  lat: 21.14731788635254,
+  lng: 72.8340072631836,
+  mapsUrl: 'https://www.google.com/maps/search/Gopal%20Enterprise/@21.14731788635254,72.8340072631836,17z?hl=en'
+};
+
+// How Balaji describes itself (client, 24 Dec 2026: "Official distributor of Tunwal
+// e motors of south Gujarat area only").
+const DISTRIBUTOR_LINE = 'Official Distributor of Tunwal E-Motors Limited for South Gujarat';
+
+module.exports = { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM, DISTRIBUTOR_LINE, COLOURS };

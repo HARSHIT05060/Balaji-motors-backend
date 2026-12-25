@@ -1,6 +1,6 @@
 /**
  * Replaces the demo catalogue with the Tunwal E-Motors range sold by
- * Balaji EV Motors (authorised distributor of Tunwal E-Motors Limited). Safe to re-run:
+ * Balaji EV Motors (official distributor of Tunwal E-Motors Limited for South Gujarat). Safe to re-run:
  * upserts by slug/SKU.
  *
  * Run part of it with --only=products,features,faqs,settings,home (home = homepage
@@ -19,7 +19,8 @@ const {
   Brand, Category, Product, ProductVariant, Banner, Gallery, Feature, Testimonial,
   HomepageSection, NavigationMenu, WebsiteSetting, FAQ
 } = require('../models');
-const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM } = require('./data/tunwal-catalogue');
+const { PLACEHOLDER_CONTACT_KEYS, isPlaceholderContact } = require('../utils/placeholderContact');
+const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM, DISTRIBUTOR_LINE } = require('./data/tunwal-catalogue');
 const { pricesShown, loadPricesShown } = require('../middleware/hidePrices');
 
 const ONLY = ((process.argv.find((a) => a.startsWith('--only=')) || '').slice(7)).split(',').filter(Boolean);
@@ -93,7 +94,7 @@ async function run() {
     {
       name: 'Tunwal E-Motors',
       slug: 'tunwal-e-motors',
-      description: 'Indian electric two- and three-wheeler manufacturer. Balaji EV Motors is an authorised distributor of Tunwal E-Motors Limited.',
+      description: 'Indian electric two- and three-wheeler manufacturer. Balaji EV Motors is the official distributor of Tunwal E-Motors Limited for South Gujarat.',
       websiteUrl: SITE,
       isActive: true
     },
@@ -213,10 +214,10 @@ async function run() {
   // Section copy that referred to demo listings, bikes or generated showroom images
   const SECTION_COPY = {
     featured_products: { subtitle: 'Our most-asked-for Tunwal models — real specifications, range and battery details.' },
-    category_grid: { eyebrow: 'The Tunwal range', subtitle: 'Electric scooters for the daily commute, three-wheelers for independent mobility and utility EVs for work — see them side by side at our showroom.' },
+    category_grid: { eyebrow: 'The Tunwal range', subtitle: 'Electric scooters for the daily commute, three-wheelers for independent mobility — see them side by side at our showroom.' },
     product_showcase: { heading: 'See every angle.', subtitle: 'Studio photography of each Tunwal model we sell.' },
-    // no photograph until real showroom photos are uploaded — the section stages the range instead
-    showroom_experience: { subtitle: 'See the Tunwal range in person, compare models side by side and take a test ride with an advisor who knows each one.', image: { url: '', alt: '', publicId: '' } },
+    // the client's own showroom photo (24 Dec 2026)
+    showroom_experience: { subtitle: 'See the Tunwal range in person, compare models side by side and take a test ride with an advisor who knows each one.', image: { url: '/assets/showroom/showroom-floor.webp', alt: 'Tunwal electric scooters on the Balaji EV Motors showroom floor', publicId: '' } },
     testimonials: { subtitle: 'What our customers say after riding home.' },
     gallery: { eyebrow: 'The Tunwal range', heading: 'Up close.', subtitle: 'Product photography of the models we sell.' },
     faq: { image: { url: '/assets/lifestyle/tunwal-rider-rain.webp', alt: 'Rider on a Tunwal electric scooter', publicId: '' } },
@@ -237,9 +238,9 @@ async function run() {
       title: 'Tunwal range hero',
       placement: 'hero',
       heroStyle: 'studio', // the hero rotates the featured models; the poster is its Admin preview and fallback
-      eyebrow: 'Authorised Distributor of Tunwal E-Motors Limited',
+      eyebrow: DISTRIBUTOR_LINE,
       heading: 'The Future Moves Electric.',
-      subtitle: 'The full Tunwal range of electric scooters, three-wheelers and utility EVs — with test rides, honest advice and service under one roof.',
+      subtitle: 'The full Tunwal range of electric scooters and three-wheelers — with test rides, honest advice and service under one roof.',
       ...poster('tunwal-range', 'Tunwal Lithino Pro, Storm XL and Roma N electric scooters'),
       buttonOneText: 'Explore Vehicles',
       buttonOneUrl: '/electric-vehicles',
@@ -250,17 +251,17 @@ async function run() {
     },
     {
       internalName: 'hero-showroom-slide',
-      title: 'Three-wheelers & utility campaign',
+      title: 'Three-wheelers campaign',
       placement: 'hero',
       heroStyle: 'photo',
-      eyebrow: 'Three-wheelers & utility EVs',
+      eyebrow: 'Tunwal three-wheelers',
       heading: 'Built for Every Errand.',
-      subtitle: 'Storm Advance three-wheelers with reverse gear, and the E-Boat utility EV rated for 150–200 kg — no driving licence needed for any of them.',
+      subtitle: 'Storm Advance three-wheelers with reverse gear and easy, low-step boarding — no driving licence needed.',
       ...poster('tunwal-utility', 'Tunwal Storm Advance 1, Storm Advance 2 and E-Boat'),
       buttonOneText: 'See Three-Wheelers',
       buttonOneUrl: '/categories/electric-three-wheelers',
-      buttonTwoText: 'View the E-Boat',
-      buttonTwoUrl: '/electric-vehicles/e-boat',
+      buttonTwoText: 'Storm Advance 2',
+      buttonTwoUrl: '/electric-vehicles/storm-advance-2',
       status: 'draft',
       displayOrder: 2
     }
@@ -343,7 +344,7 @@ async function run() {
   ];
   await FAQ.updateMany({ question: { $in: RETIRED_FAQS } }, { isActive: false });
   const faqs = [
-    { question: 'Is Balaji EV Motors an authorised Tunwal distributor?', answer: 'Yes. Balaji EV Motors is an authorised distributor of Tunwal E-Motors Limited — we sell, register warranty for and service the Tunwal range.', category: 'General' },
+    { question: 'Is Balaji EV Motors an authorised Tunwal distributor?', answer: 'Yes. Balaji EV Motors is the official distributor of Tunwal E-Motors Limited for South Gujarat — we sell, register warranty for and service the Tunwal range.', category: 'General' },
     { question: 'Do Tunwal scooters need a licence or registration?', answer: 'The Tunwal models we sell are low-speed EVs with a 25 km/h top speed, so they need no driving licence and no vehicle registration.', category: 'Buying' },
     { question: 'How do I get the price of a Tunwal model?', answer: 'Call, WhatsApp or visit our showroom. The on-road price depends on the model, insurance, accessories and current offers, so we give you an exact quote.', category: 'Buying' },
     { question: 'What battery do your Tunwal models use?', answer: 'Every model we sell runs on a lead-acid battery that charges from a household socket in about 7–8 hours. We service and replace batteries at our workshop.', category: 'Battery' }
@@ -370,10 +371,13 @@ async function run() {
   // Business identity and showroom
   const settings = await WebsiteSetting.findOne({ key: 'global' });
   if (settings) {
-    settings.tagline = 'Authorised Distributor of Tunwal E-Motors Limited';
+    settings.tagline = DISTRIBUTOR_LINE;
     settings.address = SHOWROOM.address;
     settings.city = SHOWROOM.city;
     settings.googleMapsLink = SHOWROOM.mapsUrl;
+    // Placeholder contact details from the first build send customers nowhere: cleared
+    // until the business supplies its own (the site hides empty ones).
+    for (const k of PLACEHOLDER_CONTACT_KEYS) if (isPlaceholderContact(k, settings[k])) settings[k] = '';
     // placeholder social links (bare domains) are cleared until real profiles are given
     const social = settings.social?.toObject?.() || settings.social || {};
     for (const [k, v] of Object.entries(social)) if (/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(String(v || ''))) social[k] = '';
@@ -381,13 +385,13 @@ async function run() {
     settings.markModified('social');
     settings.footer = {
       ...(settings.footer?.toObject?.() || settings.footer || {}),
-      aboutText: 'Balaji EV Motors is an authorised distributor of Tunwal E-Motors Limited — electric scooters, three-wheelers and utility EVs, with test rides, batteries and after-sales service under one roof in Pandesara, Surat.'
+      aboutText: 'Balaji EV Motors is the official distributor of Tunwal E-Motors Limited for South Gujarat — electric scooters and three-wheelers, with test rides, spare parts, batteries and after-sales service under one roof in Surat.'
     };
     settings.markModified('footer');
     settings.seo = {
       ...(settings.seo?.toObject?.() || settings.seo || {}),
-      siteTitle: 'Balaji EV Motors | Authorised Distributor of Tunwal E-Motors',
-      defaultDescription: 'Authorised distributor of Tunwal E-Motors Limited in Surat: Tunwal electric scooters, three-wheelers and utility EVs with comparison, test rides and after-sales service.'
+      siteTitle: 'Balaji EV Motors | Official Tunwal E-Motors Distributor, South Gujarat',
+      defaultDescription: 'Official distributor of Tunwal E-Motors Limited for South Gujarat, in Surat: Tunwal electric scooters and three-wheelers, spare parts, test rides and after-sales service.'
     };
     settings.markModified('seo');
     await settings.save();
