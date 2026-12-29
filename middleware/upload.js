@@ -37,7 +37,7 @@ const fileFilter = (req, file, cb) => {
   if (allowedMimeTypes.has(file.mimetype)) {
     return cb(null, true);
   }
-  return cb(new AppError(`Unsupported file type: ${file.mimetype}`, 400), false);
+  return cb(new AppError('This file type is not supported. Use a JPG, PNG or WebP image, an MP4 video or a PDF.', 400), false);
 };
 
 const upload = multer({
