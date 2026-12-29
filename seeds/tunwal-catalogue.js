@@ -21,6 +21,7 @@ const {
 } = require('../models');
 const { PLACEHOLDER_CONTACT_KEYS, isPlaceholderContact } = require('../utils/placeholderContact');
 const { VERIFIED_ON, SITE, COMMON, LISTED_COLOURS, MODELS, CATEGORIES, SOLD_BATTERY_TYPES, SHOWROOM, DISTRIBUTOR_LINE } = require('./data/tunwal-catalogue');
+const { HEROES } = require('./data/hero-banners');
 const { pricesShown, loadPricesShown } = require('../middleware/hidePrices');
 
 const ONLY = ((process.argv.find((a) => a.startsWith('--only=')) || '').slice(7)).split(',').filter(Boolean);
@@ -225,47 +226,7 @@ async function run() {
   };
   for (const [type, set] of Object.entries(SECTION_COPY)) await HomepageSection.updateMany({ type }, set);
 
-  // Two hero banners, each with a poster made from the studio cut-outs
-  // (frontend/tools/banner-posters). Only one hero shows at a time: the range hero is
-  // published; the utility campaign is ready to swap in from Admin → Banners.
-  const poster = (name, alt) => ({
-    desktopImage: { url: `/assets/banners/${name}-desktop.webp`, alt, publicId: '' },
-    mobileImage: { url: `/assets/banners/${name}-mobile.webp`, alt, publicId: '' }
-  });
-  const HEROES = [
-    {
-      internalName: 'hero-main-flagship',
-      title: 'Tunwal range hero',
-      placement: 'hero',
-      heroStyle: 'studio', // the hero rotates the featured models; the poster is its Admin preview and fallback
-      eyebrow: DISTRIBUTOR_LINE,
-      heading: 'The Future Moves Electric.',
-      subtitle: 'The full Tunwal range of electric scooters and three-wheelers — with test rides, honest advice and service under one roof.',
-      ...poster('tunwal-range', 'Tunwal Lithino Pro, Storm XL and Roma N electric scooters'),
-      buttonOneText: 'Explore Vehicles',
-      buttonOneUrl: '/electric-vehicles',
-      buttonTwoText: 'Visit Showroom',
-      buttonTwoUrl: SHOWROOM.mapsUrl,
-      status: 'published',
-      displayOrder: 1
-    },
-    {
-      internalName: 'hero-showroom-slide',
-      title: 'Three-wheelers campaign',
-      placement: 'hero',
-      heroStyle: 'photo',
-      eyebrow: 'Tunwal three-wheelers',
-      heading: 'Built for Every Errand.',
-      subtitle: 'Storm Advance three-wheelers with reverse gear and easy, low-step boarding — no driving licence needed.',
-      ...poster('tunwal-utility', 'Tunwal Storm Advance 1, Storm Advance 2 and E-Boat'),
-      buttonOneText: 'See Three-Wheelers',
-      buttonOneUrl: '/categories/electric-three-wheelers',
-      buttonTwoText: 'Storm Advance 2',
-      buttonTwoUrl: '/electric-vehicles/storm-advance-2',
-      status: 'draft',
-      displayOrder: 2
-    }
-  ];
+  // The three hero banners (seeds/data/hero-banners.js). Only one shows at a time.
   for (const h of HEROES) await Banner.findOneAndUpdate({ internalName: h.internalName }, h, { upsert: true, setDefaultsOnInsert: true });
   await Banner.updateMany({ placement: 'hero', internalName: { $nin: HEROES.map((h) => h.internalName) } }, { status: 'draft' });
   await Banner.updateMany({ placement: 'promo' }, {

@@ -17,7 +17,7 @@ const PAGES = {
   about: {
     eyebrow: 'Our story',
     subtitle: 'Helping our community move toward cleaner, smarter and more dependable everyday mobility.',
-    content: `Balaji EV Motors is an authorised Tunwal E-Motors dealer, dedicated to making electric mobility approachable, transparent and well supported. Whether you are buying your first electric scooter, looking at a three-wheeler for independent mobility, or need a utility EV for work, our team focuses on honest advice over hype.
+    content: `Balaji EV Motors is an authorised Tunwal E-Motors dealer, dedicated to making electric mobility approachable, transparent and well supported. Whether you are buying your first electric scooter or looking at a three-wheeler for independent mobility, our team focuses on honest advice over hype.
 
 We bring electric vehicles, batteries, service and auto solutions under one roof, so the people who help you choose are the same people who look after you afterwards.`
   },
