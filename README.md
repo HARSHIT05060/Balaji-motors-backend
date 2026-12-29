@@ -23,6 +23,7 @@ Files uploaded in Admin are saved to `UPLOAD_DIR` (default `uploads/`) in `<year
 
 - set `UPLOAD_DIR` to a folder outside the app (e.g. `/var/www/balaji-uploads`) so deploys don't delete it;
 - back that folder up together with the database;
+- every upload is also copied to MongoDB (GridFS bucket `uploads`) and restored to the disk when missing, so photos survive hosts that wipe the disk (e.g. Render's free plan). Watch the database size: Atlas' free tier holds 512 MB;
 - if Nginx sits in front, allow uploads with `client_max_body_size 25m;`.
 
 ### Seeds
