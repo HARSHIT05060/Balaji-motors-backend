@@ -10,7 +10,6 @@ const {
   HomepageSection,
   Feature,
   Testimonial,
-  Gallery,
   FAQ,
   BlogCategory,
   WebsitePage
@@ -25,6 +24,7 @@ const dealerCtrl = require('../controllers/dealerEnquiryController');
 const bookingCtrl = require('../controllers/bookingController');
 const mediaCtrl = require('../controllers/mediaController');
 const cmsCtrl = require('../controllers/cmsController');
+const galleryCtrl = require('../controllers/galleryController');
 
 const { revalidateOnChange } = require('../utils/revalidate');
 
@@ -135,13 +135,11 @@ bindCrud('/testimonials', createCrudController({
   labelField: 'customerName'
 }), contentRoles, 'displayOrder');
 
-bindCrud('/gallery', createCrudController({
-  Model: Gallery,
-  moduleName: 'Gallery',
-  searchFields: ['title', 'caption', 'category'],
-  defaultSort: { sortOrder: 1, createdAt: -1 },
-  labelField: 'title'
-}), contentRoles, 'sortOrder');
+// Gallery: at most 100 photos, with bulk upload, pinning and bulk delete
+router.post('/gallery/upload', contentRoles, upload.array('files', 10), galleryCtrl.uploadPhotos);
+router.post('/gallery/bulk-delete', contentRoles, galleryCtrl.bulkDelete);
+router.put('/gallery/bulk-update', contentRoles, galleryCtrl.bulkUpdate);
+bindCrud('/gallery', galleryCtrl, contentRoles, 'sortOrder');
 
 bindCrud('/faqs', createCrudController({
   Model: FAQ,

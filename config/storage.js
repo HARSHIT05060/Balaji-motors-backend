@@ -15,9 +15,12 @@ const fs = require('fs');
 const path = require('path');
 const { pipeline } = require('stream/promises');
 const mongoose = require('mongoose');
+const { resizeTo, WIDTHS, RESIZABLE } = require('../utils/imageOptimizer');
 
 const uploadsDir = path.resolve(process.env.UPLOAD_DIR || path.join(__dirname, '..', 'uploads'));
 const PUBLIC_PREFIX = '/uploads';
+// Smaller copies of photos, remade whenever they are missing. Never listed or served by name.
+const sizesDir = path.join(uploadsDir, '.sizes');
 
 fs.mkdirSync(uploadsDir, { recursive: true });
 
@@ -68,6 +71,41 @@ const restoreMissing = async (req, res, next) => {
   return next();
 };
 
+// Serves /uploads/<photo>?w=640 as a small WebP. The copy is made once and kept on the disk;
+// requests arriving meanwhile wait for the same copy. Any other request falls through to the
+// original file.
+const resizing = new Map();
+const sizedPath = (relative, width) => path.join(sizesDir, String(width), `${relative}.webp`);
+
+const serveResized = async (req, res, next) => {
+  const width = Number(req.query.w);
+  if (!WIDTHS.includes(width) || !['GET', 'HEAD'].includes(req.method)) return next();
+  try {
+    const source = path.resolve(uploadsDir, decodeURIComponent(req.path).replace(/^\/+/, ''));
+    const relative = path.relative(uploadsDir, source);
+    if (!source.startsWith(uploadsDir + path.sep) || relative.startsWith('.') || !RESIZABLE.test(source) || !fs.existsSync(source)) return next();
+    const target = sizedPath(relative, width);
+    if (!fs.existsSync(target)) {
+      if (!resizing.has(target)) {
+        const temp = `${target}.part`;
+        const job = fs.promises
+          .mkdir(path.dirname(target), { recursive: true })
+          .then(() => resizeTo(source, temp, width))
+          .then(() => fs.promises.rename(temp, target))
+          .finally(() => resizing.delete(target));
+        resizing.set(target, job);
+      }
+      await resizing.get(target);
+    }
+    return res.sendFile(target, { maxAge: '30d', immutable: true, dotfiles: 'allow' }, (err) => {
+      if (err && !res.headersSent) next();
+    });
+  } catch (err) {
+    console.warn(`Could not resize ${req.path}: ${err.message}`);
+    return next();
+  }
+};
+
 // Called after multer has written the file. Returns what the Media record stores.
 const uploadFile = async (file) => {
   const relative = path.relative(uploadsDir, file.path).split(path.sep).join('/');
@@ -81,8 +119,8 @@ const uploadFile = async (file) => {
   return {
     url: `${PUBLIC_PREFIX}/${relative}`,
     publicId: `local:${relative}`,
-    width: null,
-    height: null,
+    width: file.width || null,
+    height: file.height || null,
     bytes: file.size,
     format: path.extname(file.originalname).replace('.', '').toLowerCase(),
     resourceType: resourceTypeOf(file.mimetype),
@@ -96,6 +134,7 @@ const deleteFile = async (publicId) => {
   const target = path.resolve(uploadsDir, publicId.slice('local:'.length));
   if (!target.startsWith(uploadsDir + path.sep)) return { deleted: false };
   await removeCopies(publicId.slice('local:'.length));
+  await Promise.all(WIDTHS.map((w) => fs.promises.rm(sizedPath(path.relative(uploadsDir, target), w), { force: true })));
   try {
     await fs.promises.unlink(target);
     return { deleted: true, provider: 'local' };
@@ -105,4 +144,4 @@ const deleteFile = async (publicId) => {
   }
 };
 
-module.exports = { uploadsDir, PUBLIC_PREFIX, datedFolder, uploadFile, deleteFile, restoreMissing };
+module.exports = { uploadsDir, PUBLIC_PREFIX, datedFolder, uploadFile, deleteFile, restoreMissing, serveResized };

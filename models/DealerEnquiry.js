@@ -36,7 +36,7 @@ const dealerEnquirySchema = new mongoose.Schema(
     whatsapp: str(20),
     email: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
 
-    // business
+    // business — no longer asked on the website (client, 30 Dec 2026); kept for earlier applications
     businessName: str(160),
     businessType: str(80),
     experience: str(80),
@@ -49,9 +49,9 @@ const dealerEnquirySchema = new mongoose.Schema(
     address: str(400),
     pincode: str(6),
 
-    // requirements
+    // requirements — no longer asked either
     categories: { type: [{ type: String, enum: CATEGORIES }], default: [] },
-    showroom: { type: String, enum: SHOWROOM, required: true },
+    showroom: { type: String, enum: SHOWROOM },
     spaceAvailable: str(120),
     investmentRange: str(60),
     preferredLocation: str(160),

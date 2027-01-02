@@ -98,7 +98,7 @@ const getHomeData = asyncHandler(async (req, res) => {
       .lean(),
     Feature.find({ isActive: true }).sort({ sortOrder: 1 }).lean(),
     Testimonial.find({ status: 'approved' }).sort({ displayOrder: 1, createdAt: -1 }).limit(12).lean(),
-    Gallery.find({ isActive: true }).sort({ sortOrder: 1, createdAt: -1 }).limit(12).lean(),
+    Gallery.find({ isActive: true }).lean().then((items) => Gallery.inOrder(items).slice(0, 12)),
     FAQ.find({ isActive: true }).sort({ sortOrder: 1 }).limit(12).lean(),
     Blog.find({ status: 'published' }).populate('category', 'name slug').sort({ publishedAt: -1, createdAt: -1 }).limit(3).lean(),
     WebsiteSetting.findOne({ key: 'global' }),
@@ -279,7 +279,7 @@ const getGallery = asyncHandler(async (req, res) => {
   if (req.query.category && req.query.category !== 'all') {
     filter.category = req.query.category;
   }
-  const items = await Gallery.find(filter).sort({ sortOrder: 1, createdAt: -1 }).lean();
+  const items = Gallery.inOrder(await Gallery.find(filter).lean());
   return sendSuccess(res, items, 'Gallery retrieved');
 });
 
