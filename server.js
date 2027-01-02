@@ -9,7 +9,7 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 
 const connectDB = require('./config/db');
-const { uploadsDir, restoreMissing } = require('./config/storage');
+const { uploadsDir, restoreMissing, serveResized } = require('./config/storage');
 const { sanitizeRequest, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const publicRoutes = require('./routes/publicRoutes');
 const adminRoutes = require('./routes/adminRoutes');
@@ -73,6 +73,7 @@ app.use(
     next();
   },
   restoreMissing,
+  serveResized,
   express.static(uploadsDir, { maxAge: '30d', immutable: true, index: false, dotfiles: 'ignore' })
 );
 

@@ -51,7 +51,7 @@ function validate(body) {
     address: clean(body.address, 400),
     pincode: clean(body.pincode, 6),
     categories: [...new Set((Array.isArray(body.categories) ? body.categories : [body.categories]).filter((c) => CATEGORIES.includes(c)))],
-    showroom: SHOWROOM.includes(body.showroom) ? body.showroom : '',
+    showroom: SHOWROOM.includes(body.showroom) ? body.showroom : undefined,
     spaceAvailable: clean(body.spaceAvailable, 120),
     investmentRange: clean(body.investmentRange, 60),
     preferredLocation: clean(body.preferredLocation, 160),
@@ -65,8 +65,6 @@ function validate(body) {
   if (!v.state) errors.state = 'Please select your state.';
   if (!v.city) errors.city = 'Please enter your city.';
   if (v.pincode && !/^[1-9]\d{5}$/.test(v.pincode)) errors.pincode = 'PIN code must be 6 digits.';
-  if (!v.categories.length) errors.categories = 'Choose at least one product category.';
-  if (!v.showroom) errors.showroom = 'Please tell us whether you have a showroom.';
   if (!v.consent) errors.consent = 'Please agree so we can contact you about your application.';
   if (v.categories.includes('multiple') && v.categories.length > 1) v.categories = ['multiple'];
   return { v, errors };
@@ -104,13 +102,10 @@ const submitDealerEnquiry = asyncHandler(async (req, res) => {
       ['Name', enquiry.name],
       ['Mobile', enquiry.phone],
       ['Email', enquiry.email],
-      ['Business', enquiry.businessName || '-'],
+      ['WhatsApp', enquiry.whatsapp],
       ['Location', [enquiry.area, enquiry.city, enquiry.state].filter(Boolean).join(', ')],
-      ['Categories', enquiry.categories.map((c) => CATEGORY_LABEL[c]).join(', ')],
-      ['Showroom', SHOWROOM_LABEL[enquiry.showroom]],
-      ['Investment', enquiry.investmentRange || '-'],
-      ['Message', enquiry.message || '-']
-    ];
+      ['Address', [enquiry.address, enquiry.pincode].filter(Boolean).join(' - ')]
+    ].filter(([, val]) => val);
     sendEmail(
       {
         to,
