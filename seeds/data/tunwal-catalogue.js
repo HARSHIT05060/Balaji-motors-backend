@@ -315,16 +315,15 @@ const COLOURS = {
   ]
 };
 
-// Showroom: the client's Google Maps pin (shared 24 Dec 2026, listed as "Gopal Enterprise").
-// The area and PIN code are read from that pin (Udhna, Surat 394221). The exact street
-// address, WhatsApp, email and opening hours still need confirming by the business.
+// Showroom: the client's Google Maps listing, "Gopal Enterprise" (full address given 2 Jan 2027).
+// WhatsApp, email and opening hours still need confirming by the business.
 const SHOWROOM = {
-  address: 'Udhna, Surat, Gujarat 394221',
+  address: 'B/440, GIDC Pandesara Rd, Gujarat Housing Board, Laxmi Nagar, Pandesara, Udhana, Surat, Gujarat 394221',
   city: 'Surat',
   region: 'South Gujarat',
-  lat: 21.14731788635254,
-  lng: 72.8340072631836,
-  mapsUrl: 'https://www.google.com/maps/search/Gopal%20Enterprise/@21.14731788635254,72.8340072631836,17z?hl=en',
+  lat: 21.1473114,
+  lng: 72.8339723,
+  mapsUrl: 'https://www.google.com/maps/place/Gopal+Enterprise/@21.1473179,72.8340073,17z/data=!3m1!4b1!4m6!3m5!1s0x3be0519f3b08e0b1:0xd106751adefd1c0d!8m2!3d21.1473114!4d72.8339723!16s%2Fg%2F11qrcdln6f?hl=en',
   // showroom mobile numbers given by the client (25 Dec 2026)
   phone: '+91 99786 55591',
   alternatePhone: '+91 63513 64217'
